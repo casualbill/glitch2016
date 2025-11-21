@@ -1,5 +1,14 @@
 /// <reference path="couch.d.ts" />
 
+import { initPhysicsMenu } from './physicsMenu'
+import { init, mainloop } from './main'
+import { Piece } from './Piece'
+import { Cushion } from './Cushion'
+import { isMobile, loadingScreen } from './game'
+import { aa } from './AAudio'
+import { container, handleResize } from './canvas'
+import { initBackground, paintBackground } from './background';
+
 let music: HTMLAudioElement | null = null
 
 function initMusic() {
@@ -66,6 +75,7 @@ function initMainMenu() {
 handleResize()
 
 initMainMenu()
+initPhysicsMenu()
 init()
 initBackground()
 

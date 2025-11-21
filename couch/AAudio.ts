@@ -47,6 +47,7 @@ class AAudio {
 
 
 const aa = new AAudio
+export { aa }
 
 const isMobile = navigator.userAgent.match(/Android|iPhone|iPad/i) != null
 

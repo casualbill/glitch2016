@@ -27,7 +27,89 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label><br>
+                    <button id=physics-menu-toggle>Physics Parameters</button>
+                </div>
+                <div id="physics-menu">
+                    <h2>Physics Parameters</h2>
+                    
+                    <div class="parameter-group">
+                        <label for="gravity">Gravity: <span id="gravity-value">0.6</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.6">
+                            <input type="number" id="gravity-input" min="0" max="2" step="0.1" value="0.6">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="piece-mass">Piece Mass: <span id="piece-mass-value">0.5</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="piece-mass" min="0.1" max="2" step="0.1" value="0.5">
+                            <input type="number" id="piece-mass-input" min="0.1" max="2" step="0.1" value="0.5">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="friction">Friction: <span id="friction-value">0.9</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="friction" min="0" max="1" step="0.01" value="0.9">
+                            <input type="number" id="friction-input" min="0" max="1" step="0.01" value="0.9">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="elasticity">Elasticity: <span id="elasticity-value">0.1</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="elasticity" min="0" max="1" step="0.01" value="0.1">
+                            <input type="number" id="elasticity-input" min="0" max="1" step="0.01" value="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="stiffness">Stiffness: <span id="stiffness-value">0.5</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="stiffness" min="0" max="1" step="0.01" value="0.5">
+                            <input type="number" id="stiffness-input" min="0" max="1" step="0.01" value="0.5">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="force-drag">Force Drag: <span id="force-drag-value">0.1</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="force-drag" min="0" max="1" step="0.01" value="0.1">
+                            <input type="number" id="force-drag-input" min="0" max="1" step="0.01" value="0.1">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="attractive-force">Attractive Force: <span id="attractive-force-value">0.01</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="attractive-force" min="0" max="0.1" step="0.001" value="0.01">
+                            <input type="number" id="attractive-force-input" min="0" max="0.1" step="0.001" value="0.01">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="num-iterations">Num Iterations: <span id="num-iterations-value">10</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="num-iterations" min="1" max="50" step="1" value="10">
+                            <input type="number" id="num-iterations-input" min="1" max="50" step="1" value="10">
+                        </div>
+                    </div>
+                    
+                    <div class="parameter-group">
+                        <label for="friction-ground">Friction Ground: <span id="friction-ground-value">0.9</span></label>
+                        <div class="parameter-control">
+                            <input type="range" id="friction-ground" min="0" max="1" step="0.01" value="0.9">
+                            <input type="number" id="friction-ground-input" min="0" max="1" step="0.01" value="0.9">
+                        </div>
+                    </div>
+                    
+                    <div class="menu-buttons">
+                        <button id="close-physics-menu">Close</button>
+                        <button id="reset-physics">Reset to Default</button>
+                        <button id="save-physics">Save</button>
+                    </div>
                 </div>
             </div>
             <div id=end style=display:none>
@@ -62,5 +144,6 @@
         <script src=pointer.js></script>
         <script src=polyfill.js></script>
         <script src=run.js></script>
+        <script src=physicsMenu.js></script>
     </body>
 </html>

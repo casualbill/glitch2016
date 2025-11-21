@@ -1,6 +1,8 @@
 /// <reference path="couch.d.ts" />
+import { physicsConfig, vertices } from './main';
+import { canvas } from './canvas';
 
-class Point {
+export class Point {
     parent: Body
     position: Vec2
     oldPosition: Vec2
@@ -22,7 +24,7 @@ class Point {
         const y = p.y
 
         p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        p.y += p.y - o.y + physicsConfig.gravity
 
         o.set(x, y)
 
@@ -30,7 +32,7 @@ class Point {
         if (p.y < -100) p.y = -100
 
         else if (p.y >= canvas.height + 250) {
-            p.x -= (p.x - o.x) * kFrictionGround
+            p.x -= (p.x - o.x) * physicsConfig.frictionGround
             p.y = canvas.height - 1
         }
 

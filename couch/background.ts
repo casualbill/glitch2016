@@ -1,12 +1,14 @@
 /// <reference path="couch.d.ts" />
 
+import { couch, armrest0, armrest1 } from './main'
+
 let backCushion: Cushion | null = null
 
-function initBackground() {
+export function initBackground() {
     backCushion = new Cushion(255, 360, 450, 180, false)
 }
 
-function paintBackground() {
+export function paintBackground() {
     backcontext.clearRect(0, 0, cwidth, cheight)
 
     backcontext.save()

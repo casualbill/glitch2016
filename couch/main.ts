@@ -1,26 +1,99 @@
 /// <reference path="couch.d.ts" />
+/**
+ * Physics configuration
+ */
+import { cwidth, cheight, context } from './canvas'
+import { Piece } from './Piece'
+import { Cushion } from './Cushion'
+import { Constraint } from './Constraint'
+import { aa } from './AAudio'
+import { debounce } from './debounce'
+import { gameover } from './game'
+import { pointer } from './pointer'
+import { sat, resolve } from './collision'
+import { Point } from './Point'
 
-const kGravity = 0.6
-const kAttractiveForce = 0.1
-const kNumIterations = 40
-const kFriction = 0.9
-const kFrictionGround = 0.6
-const kForceDrag = 0.24
+/**
+ * Physics configuration interface with index signature
+ */
+export interface PhysicsConfig {
+    gravity: number;
+    pieceMass: number;
+    friction: number;
+    stiffness: number;
+    elasticity: number;
+    forceDrag: number;
+    attractiveForce: number;
+    numIterations: number;
+    frictionGround: number;
+    [key: string]: number;
+}
 
-let bodies = [] as Body[]
-let vertices = [] as Point[]
-let constraints = [] as Constraint[]
+export const physicsConfig: PhysicsConfig = {
+    gravity: 0.6,
+    pieceMass: 1,
+    friction: 0.9,
+    stiffness: 0.5,
+    elasticity: 0.5,
+    forceDrag: 0.24,
+    attractiveForce: 0.1,
+    numIterations: 40,
+    frictionGround: 0.6
+};
 
-let draggingPoint: Point | null = null
+/**
+ * Save physics configuration to localStorage
+ */
+export function savePhysicsConfig() {
+    localStorage.setItem('physicsConfig', JSON.stringify(physicsConfig));
+}
+
+/**
+ * Load physics configuration from localStorage
+ */
+export function loadPhysicsConfig() {
+    const savedConfig = localStorage.getItem('physicsConfig');
+    if (savedConfig) {
+        Object.assign(physicsConfig, JSON.parse(savedConfig));
+    }
+}
+
+/**
+ * Reset physics configuration to default values
+ */
+export function resetPhysicsConfig() {
+    Object.assign(physicsConfig, {
+        gravity: 0.6,
+        pieceMass: 1,
+        friction: 0.9,
+        stiffness: 0.5,
+        elasticity: 0.5,
+        forceDrag: 0.24,
+        attractiveForce: 0.1,
+        numIterations: 40,
+        frictionGround: 0.6
+    });
+    savePhysicsConfig();
+}
+
+export let bodies = [] as Body[]
+export let vertices = [] as Point[]
+export let constraints = [] as Constraint[]
+
+export let draggingPoint: Point | null = null
+
+export function setDraggingPoint(point: Point | null) {
+    draggingPoint = point;
+}
 
 const register0 = new Vec2
 const register1 = new Vec2
 
-const count: { [n: number]: number } = {}
+export const count: { [n: number]: number } = {}
 
 //const numberOfCushions = 3
 
-function mainloop() {
+export function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
     for (let p of vertices) {
@@ -83,13 +156,13 @@ function mainloop() {
 
         if (minDistance > 2 * b.r) {
             for (let p of b.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+                p.x += (x - p.x) * physicsConfig.attractiveForce
+                p.y += (y - p.y) * physicsConfig.attractiveForce
             }
 
             for (let p of other.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+                p.x += (x - p.x) * physicsConfig.attractiveForce
+                p.y += (y - p.y) * physicsConfig.attractiveForce
             }
         }
         else {
@@ -121,11 +194,11 @@ function mainloop() {
     }
 
     if (draggingPoint) {
-        draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
-        draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+        draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * physicsConfig.forceDrag
+        draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * physicsConfig.forceDrag
     }
 
-    for (let n = 0; n < kNumIterations; ++n) {
+    for (let n = 0; n < physicsConfig.numIterations; ++n) {
         for (let c of constraints) {
             c.solve()
         }
@@ -188,11 +261,11 @@ const addPiecesRateLimit = debounce(function () {
     aa.play('new')
 }, 300)
 
-let couch: Cushion | null = null
-let armrest0: Cushion | null = null
-let armrest1: Cushion | null = null
+export let couch: Cushion | null = null
+export let armrest0: Cushion | null = null
+export let armrest1: Cushion | null = null
 
-function init() {
+export function init() {
     for (let n = 2; n <= 2048; n *= 2) {
         count[n] = 0
     }
