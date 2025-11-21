@@ -65,7 +65,7 @@ p {
     text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
 }
 
-#start, #reset {
+#start, #reset, #multiplayer, #multiplayer-start, #singleplayer-start, #timed-mode, #infinite-mode, #time-1, #time-3, #time-5 {
     -webkit-animation: blink .7s steps(2, start) infinite;
     animation: blink .7s steps(2, start) infinite;
     background: #E1FF5F;
@@ -78,9 +78,95 @@ p {
     outline: 4px none;
     outline-offset: 4px;
     padding: 40px 120px;
+    margin: 20px;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, #multiplayer:hover, #multiplayer-start:hover, #singleplayer-start:hover, #timed-mode:hover, #infinite-mode:hover, #time-1:hover, #time-3:hover, #time-5:hover {
+    background: #fff;
+}
+
+#multiplayer-screen, #game-mode-screen, #time-select-screen {
+    background: rgba(0,0,0,0.5);
+    box-sizing: border-box;
+    color: #fff;
+    cursor: default;
+    font: 300 64px/96px 'Segoe UI', 'Helvetica Neue', sans-serif;
+    height: 1080px;
+    padding: 0 100px;
+    transform-origin: 0 0;
+    width: 1920px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+}
+
+#pause-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 10px 20px;
+    display: none;
+}
+
+#pause-button:hover {
+    background: #fff;
+}
+
+#score-board {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+    display: none;
+}
+
+#score-board div {
+    margin: 5px 0;
+}
+
+#pause-screen {
+    background: rgba(0,0,0,0.5);
+    box-sizing: border-box;
+    color: #fff;
+    cursor: default;
+    font: 300 64px/96px 'Segoe UI', 'Helvetica Neue', sans-serif;
+    height: 1080px;
+    padding: 0 100px;
+    transform-origin: 0 0;
+    width: 1920px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+    text-align: center;
+}
+
+#resume-button {
+    -webkit-animation: blink .7s steps(2, start) infinite;
+    animation: blink .7s steps(2, start) infinite;
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 48px;
+    font-weight: bold;
+    outline: 4px none;
+    outline-offset: 4px;
+    padding: 40px 120px;
+    margin: 20px;
+}
+
+#resume-button:hover {
     background: #fff;
 }
 
