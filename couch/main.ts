@@ -2,7 +2,8 @@
 
 const kGravity = 0.6
 const kAttractiveForce = 0.1
-const kNumIterations = 40
+const kBaseNumIterations = 40
+let kNumIterations = kBaseNumIterations
 const kFriction = 0.9
 const kFrictionGround = 0.6
 const kForceDrag = 0.24
@@ -23,8 +24,14 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新和绘制道具
+    for (let powerUp of powerUps) {
+        powerUp.integrate();
+    }
+
     for (let p of vertices) {
-        p.integrate()
+        // 应用重力乘数
+        p.integrate(playerPowerUps.gravityMultiplier)
     }
 
     let addPieces = false
@@ -120,6 +127,20 @@ function mainloop() {
         addPiecesRateLimit()
     }
 
+    // 随机生成道具
+    const now = Date.now();
+    if (now - lastPowerUpDropTime > powerUpDropInterval) {
+        lastPowerUpDropTime = now;
+        if (Math.random() < powerUpDropChance) {
+            // 在沙发上方随机位置生成道具
+            const x = Math.random() * (cwidth - 100) + 50;
+            const y = couch ? couch.center.y - 200 : 100;
+            const types = [PowerUpType.Explosion, PowerUpType.Shrink, PowerUpType.ExtendCouch, PowerUpType.Float, PowerUpType.SpeedUp];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            new PowerUp(x, y, randomType);
+        }
+    }
+
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
         draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
@@ -146,6 +167,14 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制道具
+    for (let powerUp of powerUps) {
+        powerUp.paint(context);
+    }
+
+    // 更新玩家道具效果
+    playerPowerUps.update(1/60); // 假设60fps
 
     if (draggingPoint) {
         context.beginPath()
@@ -191,6 +220,11 @@ const addPiecesRateLimit = debounce(function () {
 let couch: Cushion | null = null
 let armrest0: Cushion | null = null
 let armrest1: Cushion | null = null
+
+// 道具系统相关变量
+let lastPowerUpDropTime = 0;
+const powerUpDropInterval = 2000; // 2秒
+const powerUpDropChance = 0.1; // 10%概率
 
 function init() {
     for (let n = 2; n <= 2048; n *= 2) {
