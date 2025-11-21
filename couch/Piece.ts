@@ -1,4 +1,7 @@
 /// <reference path="couch.d.ts" />
+import { physicsConfig, count, bodies } from './main'
+import { Constraint } from './Constraint';
+import { Point } from './Point';
 
 let FILL_COLOR: { [n: number]: string } = {}
 ~[
@@ -13,13 +16,13 @@ function numberOfPoints(r: number) {
     return Math.min((0 | 0.04 * Math.PI * r) << 1, 16)
 }
 
-class Piece extends Body {
+export class Piece extends Body {
     n: number
     r: number
     font: string
 
     constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
-        super(1 + 0.2 * Math.log10(n))
+        super(physicsConfig.pieceMass * (1 + 0.2 * Math.log10(n)))
 
         ++count[this.n = n]
         this.r = 40 + 4 * (Math.log2(n) - 1)
@@ -35,7 +38,7 @@ class Piece extends Body {
 
         for (let i = 0; i < nPoints - 1; ++i) {
             for (let j = i + 1; j < nPoints; ++j) {
-                new Constraint(this, this.vertices[i], this.vertices[j], 0.005, j == i + 1)
+                new Constraint(this, this.vertices[i], this.vertices[j], physicsConfig.stiffness, j == i + 1)
             }
         }
 

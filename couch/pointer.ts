@@ -1,4 +1,6 @@
 /// <reference path="couch.d.ts" />
+import { container, cscale } from './canvas';
+import { draggingPoint, setDraggingPoint } from './main';
 
 interface IPointer extends IVec2 {
     dragging: boolean
@@ -6,7 +8,7 @@ interface IPointer extends IVec2 {
     y: number
 }
 
-const pointer: IPointer = {
+export const pointer: IPointer = {
     dragging: false,
     x: 0,
     y: 0,
@@ -39,7 +41,7 @@ addEventListener('mouseup', event => {
     event.preventDefault()
 
     pointer.dragging = false
-    draggingPoint = null
+    setDraggingPoint(null)
 })
 
 document.addEventListener('touchstart', event => {
@@ -60,10 +62,10 @@ document.addEventListener('touchmove', event => {
 
 document.addEventListener('touchend', event => {
     pointer.dragging = false
-    draggingPoint = null
+    setDraggingPoint(null)
 })
 
 document.addEventListener('touchcancel', event => {
     pointer.dragging = false
-    draggingPoint = null
+    setDraggingPoint(null)
 })

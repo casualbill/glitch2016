@@ -1,6 +1,11 @@
 /// <reference path="couch.d.ts" />
+import { aa } from './AAudio'
+import { bodies, vertices, constraints, draggingPoint, init } from './main'
+import { pointer } from './pointer'
+import { cscale, container } from './canvas'
 
-const loadingScreen = <HTMLElement>document.getElementById('load')
+export const loadingScreen = <HTMLElement>document.getElementById('load')
+export const isMobile = navigator.userAgent.match(/Android|iPhone|iPad/i) != null
 const startScreen = <HTMLElement>document.getElementById('home')
 const startButton = <HTMLElement>document.getElementById('start')
 const endScreen = <HTMLElement>document.getElementById('end')
@@ -36,7 +41,7 @@ function start() {
     }
 }
 
-function gameover() {
+export function gameover() {
     endScreen.style.display = 'block'
 
     aa.play('win')

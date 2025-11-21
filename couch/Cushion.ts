@@ -1,6 +1,10 @@
 /// <reference path="couch.d.ts" />
+import { bodies } from './main'
+import { Constraint } from './Constraint'
+import { Point } from './Point'
+import { StaticPoint } from './StaticPoint'
 
-class Cushion extends Body {
+export class Cushion extends Body {
     handle0: Point
     handle1: Point
 

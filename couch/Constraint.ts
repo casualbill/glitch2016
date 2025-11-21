@@ -1,6 +1,8 @@
 /// <reference path="couch.d.ts" />
+import { register0, constraints } from './main'
+import { Point } from './Point'
 
-class Constraint {
+export class Constraint {
     parent: Body
     v0: Point
     v1: Point

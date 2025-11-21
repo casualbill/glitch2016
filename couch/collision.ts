@@ -1,6 +1,7 @@
 /// <reference path="couch.d.ts" />
+import { physicsConfig } from './main';
 
-const [sat, resolve] = (function () {
+export const [sat, resolve] = (function () {
     let satDistance: number
     const satAxis = new Vec2
     let satBoundary: Constraint
@@ -93,7 +94,7 @@ const [sat, resolve] = (function () {
         pp.x += register0.x * m1
         pp.y += register0.y * m1
 
-        //if (kFriction) {
+        //if (physicsConfig.friction) {
         register0.set(
             pp.x - po.x - (p0.x + p1.x - o0.x - o1.x) * 0.5,
             pp.y - po.y - (p0.y + p1.y - o0.y - o1.y) * 0.5
@@ -101,13 +102,13 @@ const [sat, resolve] = (function () {
         register1.set(-satAxis.y, satAxis.x)
         register0.setMultiplyScalar(register1, register0.dot(register1))
 
-        o0.x -= register0.x * kFriction * k0
-        o0.y -= register0.y * kFriction * k0
-        o1.x -= register0.x * kFriction * k1
-        o1.y -= register0.y * kFriction * k1
+        o0.x -= register0.x * physicsConfig.friction * k0
+        o0.y -= register0.y * physicsConfig.friction * k0
+        o1.x -= register0.x * physicsConfig.friction * k1
+        o1.y -= register0.y * physicsConfig.friction * k1
 
-        po.x += register0.x * kFriction * m1
-        po.y += register0.y * kFriction * m1
+        po.x += register0.x * physicsConfig.friction * m1
+        po.y += register0.y * physicsConfig.friction * m1
         //}
     }
 

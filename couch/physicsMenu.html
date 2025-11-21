@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Parameters</title>
+    <style>
+        #physics-menu {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 1000;
+            display: none;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        #physics-menu h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+        
+        .parameter-group {
+            margin-bottom: 15px;
+        }
+        
+        .parameter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .parameter-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .parameter-control input[type="range"] {
+            flex: 1;
+        }
+        
+        .parameter-control input[type="number"] {
+            width: 80px;
+            padding: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .menu-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .menu-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        #close-physics-menu {
+            background-color: #f44336;
+            color: white;
+        }
+        
+        #reset-physics {
+            background-color: #ff9800;
+            color: white;
+        }
+        
+        #save-physics {
+            background-color: #4caf50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="physics-menu">
+        <h2>Physics Parameters</h2>
+        
+        <div class="parameter-group">
+            <label for="gravity">Gravity: <span id="gravity-value">0.6</span></label>
+            <div class="parameter-control">
+                <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.6">
+                <input type="number" id="gravity-input" min="0" max="2" step="0.1" value="0.6">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="piece-mass">Piece Mass: <span id="piece-mass-value">0.5</span></label>
+            <div class="parameter-control">
+                <input type="range" id="piece-mass" min="0.1" max="2" step="0.1" value="0.5">
+                <input type="number" id="piece-mass-input" min="0.1" max="2" step="0.1" value="0.5">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="friction">Friction: <span id="friction-value">0.9</span></label>
+            <div class="parameter-control">
+                <input type="range" id="friction" min="0" max="1" step="0.01" value="0.9">
+                <input type="number" id="friction-input" min="0" max="1" step="0.01" value="0.9">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="elasticity">Elasticity: <span id="elasticity-value">0.1</span></label>
+            <div class="parameter-control">
+                <input type="range" id="elasticity" min="0" max="1" step="0.01" value="0.1">
+                <input type="number" id="elasticity-input" min="0" max="1" step="0.01" value="0.1">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="stiffness">Stiffness: <span id="stiffness-value">0.5</span></label>
+            <div class="parameter-control">
+                <input type="range" id="stiffness" min="0" max="1" step="0.01" value="0.5">
+                <input type="number" id="stiffness-input" min="0" max="1" step="0.01" value="0.5">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="force-drag">Force Drag: <span id="force-drag-value">0.1</span></label>
+            <div class="parameter-control">
+                <input type="range" id="force-drag" min="0" max="1" step="0.01" value="0.1">
+                <input type="number" id="force-drag-input" min="0" max="1" step="0.01" value="0.1">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="attractive-force">Attractive Force: <span id="attractive-force-value">0.01</span></label>
+            <div class="parameter-control">
+                <input type="range" id="attractive-force" min="0" max="0.1" step="0.001" value="0.01">
+                <input type="number" id="attractive-force-input" min="0" max="0.1" step="0.001" value="0.01">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="num-iterations">Num Iterations: <span id="num-iterations-value">10</span></label>
+            <div class="parameter-control">
+                <input type="range" id="num-iterations" min="1" max="50" step="1" value="10">
+                <input type="number" id="num-iterations-input" min="1" max="50" step="1" value="10">
+            </div>
+        </div>
+        
+        <div class="parameter-group">
+            <label for="friction-ground">Friction Ground: <span id="friction-ground-value">0.9</span></label>
+            <div class="parameter-control">
+                <input type="range" id="friction-ground" min="0" max="1" step="0.01" value="0.9">
+                <input type="number" id="friction-ground-input" min="0" max="1" step="0.01" value="0.9">
+            </div>
+        </div>
+        
+        <div class="menu-buttons">
+            <button id="close-physics-menu">Close</button>
+            <button id="reset-physics">Reset to Default</button>
+            <button id="save-physics">Save</button>
+        </div>
+    </div>
+</body>
+</html>
