@@ -15,14 +15,14 @@ class Point {
         vertices.push(this)
     }
 
-    integrate() {
+    integrate(gravityMultiplier: number = 1) {
         const p = this.position
         const o = this.oldPosition
         const x = p.x
         const y = p.y
 
         p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        p.y += p.y - o.y + kGravity * gravityMultiplier
 
         o.set(x, y)
 
