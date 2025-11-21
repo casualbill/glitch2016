@@ -17,6 +17,7 @@ const register0 = new Vec2
 const register1 = new Vec2
 
 const count: { [n: number]: number } = {}
+let currentShape: Shape = 'circle'
 
 //const numberOfCushions = 3
 
@@ -102,7 +103,7 @@ function mainloop() {
             }
 
             bodies.splice(index, 1)
-            bodies[i] = new Piece(x, y, b.n << 1, false)
+            bodies[i] = new Piece(x, y, b.n << 1, undefined, false)
 
             count[b.n] -= 2
 
@@ -166,23 +167,23 @@ const addPiecesRateLimit = debounce(function () {
     const has256 = count[256] || count[512] || count[1024]
 
     if (count[2]) {
-        new Piece(spawnLocation())
+        new Piece(spawnLocation(), -40, 2, currentShape)
     }
     else if (count[4]) {
-        new Piece(spawnLocation(), -44, 4)
+        new Piece(spawnLocation(), -44, 4, currentShape)
     }
     else if (has256) {
         if (count[8]) {
-            new Piece(spawnLocation(), -48, 8)
+            new Piece(spawnLocation(), -48, 8, currentShape)
         }
         else {
-            new Piece(0.35 * cwidth, -44, 4)
-            new Piece(0.65 * cwidth, -44, 4)
+            new Piece(0.35 * cwidth, -44, 4, currentShape)
+            new Piece(0.65 * cwidth, -44, 4, currentShape)
         }
     }
     else {
-        new Piece(0.35 * cwidth)
-        new Piece(0.65 * cwidth)
+        new Piece(0.35 * cwidth, -40, 2, currentShape)
+        new Piece(0.65 * cwidth, -40, 2, currentShape)
     }
 
     aa.play('new')
@@ -206,6 +207,6 @@ function init() {
 
     const y = cheight * 0.5
 
-    new Piece(0.35 * cwidth, y)
-    new Piece(0.65 * cwidth, y)
+    new Piece(0.35 * cwidth, y, 2, currentShape)
+    new Piece(0.65 * cwidth, y, 2, currentShape)
 }

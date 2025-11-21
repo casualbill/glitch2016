@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+/// <reference path="music/sonant.d.ts" />
 
 let music: HTMLAudioElement | null = null
 
@@ -8,8 +9,10 @@ function initMusic() {
         synth.generate(i)
     }
     music = synth.createAudio()
-    music.loop = true
-    music.volume = 0.9
+    if (music) {
+        music.loop = true
+        music.volume = 0.9
+    }
 }
 
 if (!isMobile) {
@@ -58,6 +61,25 @@ function initMainMenu() {
         Piece.prototype.paint = qualityToggle.checked ? _ppaint : _ppaintLow
         paintBackground()
     })
+
+    // Shape selector
+    const shapeOptions = document.querySelectorAll('.shape-option')
+    shapeOptions.forEach(option => {
+        option.addEventListener('click', () => {
+            // Remove active class from all options
+            shapeOptions.forEach(opt => opt.classList.remove('active'))
+            // Add active class to selected option
+            option.classList.add('active')
+            // Update current shape
+            const shape = option.getAttribute('data-shape') as Shape
+            currentShape = shape
+        })
+    })
+    // Set initial active shape
+    const initialShapeOption = document.querySelector('.shape-option[data-shape="circle"]')
+    if (initialShapeOption) {
+        initialShapeOption.classList.add('active')
+    }
 
     container.removeChild(loadingScreen)
     if (music) music.play()

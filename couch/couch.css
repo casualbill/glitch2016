@@ -98,6 +98,116 @@ p {
 
 #menu {
     position: absolute;
+}
+
+#shape-selector {
+    position: relative;
+    margin-top: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 2px;
+}
+
+#shape-selector h3 {
+    font: 300 48px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    margin: 0 0 40px 0;
+    text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
+}
+
+.shape-option {
+    display: inline-block;
+    margin-right: 60px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.shape-option:hover {
+    transform: scale(1.1);
+}
+
+.shape-preview {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px auto;
+    background: #E1FF5F;
+    border-radius: 2px;
+    position: relative;
+}
+
+.shape-preview.circle {
+    border-radius: 50%;
+}
+
+.shape-preview.square {
+    transform: rotate(45deg);
+}
+
+.shape-preview.triangle {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 70px solid #E1FF5F;
+    background: transparent;
+}
+
+.shape-preview.trapezoid {
+    width: 60px;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 60px solid #E1FF5F;
+    background: transparent;
+}
+
+.shape-preview.rhombus {
+    transform: rotate(45deg);
+    width: 60px;
+    height: 60px;
+    margin-top: 10px;
+}
+
+.shape-preview.hexagon {
+    width: 60px;
+    height: 34.64px;
+    background: #E1FF5F;
+    position: relative;
+    margin: 22.68px auto 20px auto;
+}
+
+.shape-preview.hexagon:before,
+.shape-preview.hexagon:after {
+    content: "";
+    position: absolute;
+    width: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+}
+
+.shape-preview.hexagon:before {
+    bottom: 100%;
+    border-bottom: 17.32px solid #E1FF5F;
+}
+
+.shape-preview.hexagon:after {
+    top: 100%;
+    width: 0;
+    border-top: 17.32px solid #E1FF5F;
+}
+
+.shape-option span {
+    font: 300 32px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
+}
+
+.shape-option.selected .shape-preview {
+    background: #fff;
+}
+
+.shape-option.selected span {
+    color: #E1FF5F;
+}
     right: 0;
     top: 0;
     transform: translate3d(0,0,0);
