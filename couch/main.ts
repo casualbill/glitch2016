@@ -109,8 +109,13 @@ function mainloop() {
             aa.play('bip')
 
             addPieces = true
+            
+            // Update score and merge count
+            const points = b.n * 10
+            addScore(points)
+            incrementMergeCount()
 
-            if (b.n == 1024) {
+            if (b.n == 1024 && currentGameMode !== 'endless') {
                 gameover()
             }
         }
@@ -166,14 +171,17 @@ const addPiecesRateLimit = debounce(function () {
     const has256 = count[256] || count[512] || count[1024]
 
     if (count[2]) {
-        new Piece(spawnLocation())
+        new Piece(0.35 * cwidth)
+        new Piece(0.65 * cwidth)
     }
     else if (count[4]) {
-        new Piece(spawnLocation(), -44, 4)
+        new Piece(0.35 * cwidth, -44, 4)
+        new Piece(0.65 * cwidth, -44, 4)
     }
     else if (has256) {
         if (count[8]) {
-            new Piece(spawnLocation(), -48, 8)
+            new Piece(0.35 * cwidth, -48, 8)
+            new Piece(0.65 * cwidth, -48, 8)
         }
         else {
             new Piece(0.35 * cwidth, -44, 4)
