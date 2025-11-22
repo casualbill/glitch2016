@@ -7,6 +7,9 @@ const kFriction = 0.9
 const kFrictionGround = 0.6
 const kForceDrag = 0.24
 
+// 记录上次更新时间
+let lastUpdateTime = Date.now();
+
 let bodies = [] as Body[]
 let vertices = [] as Point[]
 let constraints = [] as Constraint[]
@@ -21,6 +24,14 @@ const count: { [n: number]: number } = {}
 //const numberOfCushions = 3
 
 function mainloop() {
+    // 计算 deltaTime
+    const currentTime = Date.now();
+    const deltaTime = currentTime - lastUpdateTime;
+    lastUpdateTime = currentTime;
+
+    // 更新天气系统
+    weatherSystem.update(deltaTime);
+
     context.clearRect(0, 0, cwidth, cheight)
 
     for (let p of vertices) {
