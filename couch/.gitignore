@@ -3,6 +3,7 @@ Body.js
 Constraint.js
 Cushion.js
 Piece.js
+DropObject.js
 Point.js
 StaticPoint.js
 Vec2.js

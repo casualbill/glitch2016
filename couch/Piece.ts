@@ -17,6 +17,9 @@ class Piece extends Body {
     n: number
     r: number
     font: string
+    isFrozen: boolean
+    freezeTime: number
+    freezeDuration: number
 
     constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
         super(1 + 0.2 * Math.log10(n))
@@ -24,6 +27,9 @@ class Piece extends Body {
         ++count[this.n = n]
         this.r = 40 + 4 * (Math.log2(n) - 1)
         this.font = `bold ${0.1 * this.r + 28}px 'Segoe UI','Helvetica Neue',sans-serif`
+        this.isFrozen = false
+        this.freezeTime = 0
+        this.freezeDuration = 0
 
         const nPoints = numberOfPoints(this.r)
         const aStep = 2 * Math.PI / nPoints
@@ -46,6 +52,15 @@ class Piece extends Body {
         }
     }
 
+    update() {
+        // 检查冻结状态
+        if (this.isFrozen) {
+            if (Date.now() - this.freezeTime >= this.freezeDuration) {
+                this.isFrozen = false
+            }
+        }
+    }
+
     paint(context: CanvasRenderingContext2D) {
         context.beginPath()
 
@@ -61,8 +76,17 @@ class Piece extends Body {
             context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
         }
 
-        context.fillStyle = FILL_COLOR[this.n]
-        context.fill()
+        if (this.isFrozen) {
+            // 绘制冻结效果
+            context.fillStyle = '#CCCCFF'
+            context.fill()
+            context.strokeStyle = '#0000FF'
+            context.lineWidth = 3
+            context.stroke()
+        } else {
+            context.fillStyle = FILL_COLOR[this.n]
+            context.fill()
+        }
 
         context.save()
 
@@ -76,6 +100,35 @@ class Piece extends Body {
         context.restore()
 
         this.drag()
+    }
+
+    drag() {
+        if (this.isFrozen) return // 冻结的数字球不能被拖动
+        
+        if (pointer.dragging && !draggingPoint &&
+            context.isPointInPath(pointer.x, pointer.y)) {
+
+            let minDistance = 99999
+
+            for (let p of this.vertices) {
+                const distance = p.position.distance(pointer)
+                if (distance < minDistance) {
+                    minDistance = distance
+                    draggingPoint = p
+                }
+            }
+        }
+    }
+
+    expire() {
+        // 从游戏世界中移除
+        const index = bodies.indexOf(this)
+        if (index !== -1) {
+            bodies.splice(index, 1)
+        }
+        vertices = vertices.filter(p => p.parent !== this)
+        constraints = constraints.filter(c => c.parent !== this)
+        --count[this.n]
     }
 
     paintLow(context: CanvasRenderingContext2D) {

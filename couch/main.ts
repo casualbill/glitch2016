@@ -27,11 +27,17 @@ function mainloop() {
         p.integrate()
     }
 
+    // 更新掉落物体系统
+    dropObjectManager.update()
+
     let addPieces = false
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length; ++i) {
         const b = bodies[i] as Piece
         //if (!(b instanceof Piece)) continue
+
+        // 更新数字球状态
+        b.update()
 
         if (b.center.y >= cheight + b.r) {
             constraints = constraints.filter(c => c.parent != b)
@@ -143,9 +149,15 @@ function mainloop() {
         }
     }
 
+    // 处理掉落物体碰撞
+    dropObjectManager.handleCollisions()
+
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制掉落物体
+    dropObjectManager.paint(context)
 
     if (draggingPoint) {
         context.beginPath()
