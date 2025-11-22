@@ -70,6 +70,19 @@ const [sat, resolve] = (function () {
         const po = satPoint.oldPosition
 
         register0.setMultiplyScalar(satAxis, satDistance)
+        
+        // 检查是否是动物和方块的碰撞
+        const isAnimalCollision = (satBoundary.parent instanceof Animal && satPoint.parent instanceof Piece) ||
+                                 (satBoundary.parent instanceof Piece && satPoint.parent instanceof Animal)
+        
+        if (isAnimalCollision) {
+            // 播放碰撞音效
+            aa.play('bip')
+            
+            // 显示碰撞粒子效果
+            const collisionPoint = new Vec2(pp.x, pp.y)
+            showCollisionEffect(collisionPoint)
+        }
 
         const t = (Math.abs(p0.x - p1.x) > Math.abs(p0.y - p1.y)) ?
             (pp.x - register0.x - p0.x) / (p1.x - p0.x) :
@@ -109,6 +122,70 @@ const [sat, resolve] = (function () {
         po.x += register0.x * kFriction * m1
         po.y += register0.y * kFriction * m1
         //}
+    }
+
+    // 显示碰撞粒子效果
+    function showCollisionEffect(position: Vec2) {
+        interface Particle {
+            x: number
+            y: number
+            vx: number
+            vy: number
+            lifeTime: number
+            maxLifeTime: number
+            size: number
+        }
+        
+        const particles: Particle[] = []
+        const particleCount = 8
+        
+        // 创建粒子
+        for (let i = 0; i < particleCount; ++i) {
+            const angle = Math.PI * 2 * i / particleCount
+            const speed = 3 + Math.random() * 3
+            particles.push({
+                x: position.x,
+                y: position.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                lifeTime: 30,
+                maxLifeTime: 30,
+                size: 2 + Math.random() * 2
+            })
+        }
+        
+        // 更新和绘制粒子
+        const updateParticles = () => {
+            for (let i = particles.length - 1; i >= 0; --i) {
+                const particle = particles[i]
+                
+                // 更新粒子
+                particle.x += particle.vx
+                particle.y += particle.vy
+                particle.vx *= 0.98
+                particle.vy *= 0.98
+                particle.lifeTime -= 1
+                
+                // 绘制粒子
+                context.save()
+                context.globalAlpha = particle.lifeTime / particle.maxLifeTime
+                context.fillStyle = '#FFD600'
+                context.fillRect(particle.x, particle.y, particle.size, particle.size)
+                context.restore()
+                
+                // 移除死亡的粒子
+                if (particle.lifeTime <= 0) {
+                    particles.splice(i, 1)
+                }
+            }
+            
+            // 如果还有粒子，继续更新
+            if (particles.length > 0) {
+                requestAnimationFrame(updateParticles)
+            }
+        }
+        
+        updateParticles()
     }
 
     return [sat, resolve]

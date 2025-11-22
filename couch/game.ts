@@ -53,6 +53,9 @@ function reset() {
 
     draggingPoint = null
     pointer.dragging = false
+    
+    // 清除所有动物
+    animalManager.clear()
 
     init()
 }

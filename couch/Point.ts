@@ -22,7 +22,13 @@ class Point {
         const y = p.y
 
         p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        
+        // 鸟类不受重力影响
+        if (!(this.parent instanceof Animal) || this.parent.type !== AnimalType.Bird) {
+            p.y += p.y - o.y + kGravity
+        } else {
+            p.y += p.y - o.y
+        }
 
         o.set(x, y)
 
