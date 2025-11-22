@@ -53,18 +53,48 @@ abstract class Body {
     abstract paint(context: CanvasRenderingContext2D): void
 
     drag() {
-        if (pointer.dragging && !draggingPoint &&
-            context.isPointInPath(pointer.x, pointer.y)) {
-
-            let minDistance = 99999
-
-            for (let p of this.vertices) {
-                const distance = p.position.distance(pointer)
-                if (distance < minDistance) {
-                    minDistance = distance
-                    draggingPoint = p
+        if (!mouseInteractionEnabled) return
+        
+        if (pointer.dragging && !draggingPoint && context.isPointInPath(pointer.x, pointer.y)) {
+            if (altPressed) {
+                // Create force field
+                forceFieldActive = true
+                forceFieldPoints = [new Vec2(pointer.x, pointer.y)]
+            } else if (mouseMoveSpeed > 10) {
+                // Create wind field
+                windFieldActive = true
+                windFieldPoints.push(new Vec2(pointer.x, pointer.y))
+            } else {
+                // Normal drag or rotation
+                let minDistance = 99999
+                
+                for (let p of this.vertices) {
+                    const distance = p.position.distance(pointer)
+                    if (distance < minDistance) {
+                        minDistance = distance
+                        draggingPoint = p
+                    }
+                }
+                
+                draggedBody = this
+                if (shiftPressed) {
+                    // Start rotation
+                    rotationStartAngle = Math.atan2(pointer.y - this.center.y, pointer.x - this.center.x)
                 }
             }
+        }
+        
+        // Update force field
+        if (forceFieldActive && pointer.dragging) {
+            forceFieldPoints.push(new Vec2(pointer.x, pointer.y))
+            if (forceFieldPoints.length > 2) {
+                forceFieldPoints.shift()
+            }
+        }
+        
+        // Update wind field
+        if (windFieldActive && pointer.dragging && mouseMoveSpeed > 5) {
+            windFieldPoints.push(new Vec2(pointer.x, pointer.y))
         }
     }
 }

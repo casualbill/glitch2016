@@ -40,6 +40,9 @@ addEventListener('mouseup', event => {
 
     pointer.dragging = false
     draggingPoint = null
+    draggedBody = null
+    forceFieldActive = false
+    windFieldActive = false
 })
 
 document.addEventListener('touchstart', event => {
@@ -61,9 +64,40 @@ document.addEventListener('touchmove', event => {
 document.addEventListener('touchend', event => {
     pointer.dragging = false
     draggingPoint = null
+    draggedBody = null
+    forceFieldActive = false
+    windFieldActive = false
 })
 
 document.addEventListener('touchcancel', event => {
     pointer.dragging = false
     draggingPoint = null
+    draggedBody = null
+    forceFieldActive = false
+    windFieldActive = false
+})
+
+// Keyboard event handlers
+addEventListener('keydown', event => {
+    shiftPressed = event.shiftKey
+    ctrlPressed = event.ctrlKey || event.metaKey
+    altPressed = event.altKey || event.optionKey
+})
+
+addEventListener('keyup', event => {
+    shiftPressed = event.shiftKey
+    ctrlPressed = event.ctrlKey || event.metaKey
+    altPressed = event.altKey || event.optionKey
+})
+
+// Mouse wheel event handler for zoom
+addEventListener('wheel', event => {
+    event.preventDefault()
+    
+    const zoomFactor = 0.1
+    if (event.deltaY < 0) {
+        cameraScale = Math.min(cameraScale + zoomFactor, 2.0)
+    } else {
+        cameraScale = Math.max(cameraScale - zoomFactor, 0.5)
+    }
 })
