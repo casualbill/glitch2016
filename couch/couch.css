@@ -80,8 +80,22 @@ p {
     padding: 40px 120px;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, #settingsButton:hover {
     background: #fff;
+}
+
+#settingsButton {
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 36px;
+    font-weight: bold;
+    outline: 4px none;
+    outline-offset: 4px;
+    padding: 20px 60px;
+    margin-top: 20px;
 }
 
 @-webkit-keyframes blink {
@@ -98,11 +112,64 @@ p {
 
 #menu {
     position: absolute;
-    right: 0;
-    top: 0;
-    transform: translate3d(0,0,0);
-    width: 550px;
 }
+
+#settings {
+    position: absolute;
+    top: 300px;
+    left: 0;
+    right: 0;
+    margin: auto;
+    width: 800px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 5px;
+}
+
+#settings h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.setting {
+    margin-bottom: 20px;
+}
+
+.setting label {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.setting input[type=range] {
+    width: 100%;
+    height: 10px;
+    background: #ddd;
+    border-radius: 5px;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.setting input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #E1FF5F;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.setting input[type=range]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: #E1FF5F;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+
 
 .opt, .opt::after, .opt::before {
     box-sizing: border-box;
