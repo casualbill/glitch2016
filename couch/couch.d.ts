@@ -16,3 +16,7 @@
 /// <reference path="pointer.ts" />
 /// <reference path="polyfill.d.ts" />
 /// <reference path="run.ts" />
+
+// Game mode related declarations
+declare function addScore(points: number): void
+declare function incrementMergeCount(): void
