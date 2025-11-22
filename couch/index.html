@@ -27,7 +27,9 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label><br>
+                    <input type=checkbox class=opt id=d checked><label for=d> Drop Objects</label><br>
+                    <input type=range class=opt id=f min=0 max=100 value=50 step=1><label for=f> Drop Frequency</label>
                 </div>
             </div>
             <div id=end style=display:none>
@@ -48,6 +50,7 @@
         <script src=Constraint.js></script>
         <script src=Cushion.js></script>
         <script src=Piece.js></script>
+        <script src=DropObject.js></script>
         <script src=Point.js></script>
         <script src=StaticPoint.js></script>
         <script src=Vec2.js></script>
