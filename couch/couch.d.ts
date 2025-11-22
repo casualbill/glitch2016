@@ -1,4 +1,6 @@
 /// <reference path="AAudio.ts" />
+/// <reference path="Animal.ts" />
+/// <reference path="AnimalManager.ts" />
 /// <reference path="Body.ts" />
 /// <reference path="Constraint.ts" />
 /// <reference path="Cushion.ts" />

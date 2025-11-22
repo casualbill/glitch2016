@@ -23,6 +23,9 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新动物管理器
+    animalManager.update()
+
     for (let p of vertices) {
         p.integrate()
     }
@@ -123,6 +126,11 @@ function mainloop() {
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
         draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+        
+        // 检测移动
+        if (draggingPoint.position.distance(pointer) > 5) {
+            animalManager.onMove()
+        }
     }
 
     for (let n = 0; n < kNumIterations; ++n) {

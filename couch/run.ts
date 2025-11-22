@@ -27,6 +27,7 @@ function initMainMenu() {
     const musicToggle = <HTMLInputElement>document.getElementById('m')
     const soundToggle = <HTMLInputElement>document.getElementById('s')
     const qualityToggle = <HTMLInputElement>document.getElementById('q')
+    const animalsToggle = <HTMLInputElement>document.getElementById('a')
 
     musicToggle.addEventListener('change', event => {
         if (!music) return
@@ -58,6 +59,13 @@ function initMainMenu() {
         Piece.prototype.paint = qualityToggle.checked ? _ppaint : _ppaintLow
         paintBackground()
     })
+    
+    // 动物干扰设置
+    if (animalsToggle) {
+        animalsToggle.addEventListener('change', event => {
+            animalManager.toggleEnabled(animalsToggle.checked)
+        })
+    }
 
     container.removeChild(loadingScreen)
     if (music) music.play()
