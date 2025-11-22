@@ -61,55 +61,68 @@ const [sat, resolve] = (function () {
     }
 
     // collision resolution
-    function resolve() {
-        const p0 = satBoundary.p0
-        const p1 = satBoundary.p1
-        const o0 = satBoundary.v0.oldPosition
-        const o1 = satBoundary.v1.oldPosition
-        const pp = satPoint.position
-        const po = satPoint.oldPosition
+        function resolve() {
+            const p0 = satBoundary.p0
+            const p1 = satBoundary.p1
+            const o0 = satBoundary.v0.oldPosition
+            const o1 = satBoundary.v1.oldPosition
+            const pp = satPoint.position
+            const po = satPoint.oldPosition
 
-        register0.setMultiplyScalar(satAxis, satDistance)
+            register0.setMultiplyScalar(satAxis, satDistance)
 
-        const t = (Math.abs(p0.x - p1.x) > Math.abs(p0.y - p1.y)) ?
-            (pp.x - register0.x - p0.x) / (p1.x - p0.x) :
-            (pp.y - register0.y - p0.y) / (p1.y - p0.y)
-        const u = 1 / (t * t + (1 - t) * (1 - t))
+            const t = (Math.abs(p0.x - p1.x) > Math.abs(p0.y - p1.y)) ?
+                (pp.x - register0.x - p0.x) / (p1.x - p0.x) :
+                (pp.y - register0.y - p0.y) / (p1.y - p0.y)
+            const u = 1 / (t * t + (1 - t) * (1 - t))
 
-        let m0 = satPoint.parent.mass
-        let m1 = satBoundary.parent.mass
-        const tm = m0 + m1
-        m0 /= tm * 2
-        m1 /= tm
+            let m0 = satPoint.parent.mass
+            let m1 = satBoundary.parent.mass
+            const tm = m0 + m1
+            m0 /= tm * 2
+            m1 /= tm
 
-        const k0 = (1 - t) * u * m0
-        const k1 = t * u * m0
+            const k0 = (1 - t) * u * m0
+            const k1 = t * u * m0
 
-        p0.x -= register0.x * k0
-        p0.y -= register0.y * k0
-        p1.x -= register0.x * k1
-        p1.y -= register0.y * k1
+            p0.x -= register0.x * k0
+            p0.y -= register0.y * k0
+            p1.x -= register0.x * k1
+            p1.y -= register0.y * k1
 
-        pp.x += register0.x * m1
-        pp.y += register0.y * m1
+            pp.x += register0.x * m1
+            pp.y += register0.y * m1
 
-        //if (kFriction) {
-        register0.set(
-            pp.x - po.x - (p0.x + p1.x - o0.x - o1.x) * 0.5,
-            pp.y - po.y - (p0.y + p1.y - o0.y - o1.y) * 0.5
-        )
-        register1.set(-satAxis.y, satAxis.x)
-        register0.setMultiplyScalar(register1, register0.dot(register1))
+            // 计算碰撞力并施加压力
+            const velocity0 = Math.sqrt((pp.x - po.x) ** 2 + (pp.y - po.y) ** 2)
+            const velocity1 = Math.sqrt((p0.x - o0.x) ** 2 + (p0.y - o0.y) ** 2)
+            const collisionForce = (velocity0 + velocity1) * 10
+            
+            // 向两个碰撞物体施加压力
+            if (satPoint.parent instanceof Piece) {
+                satPoint.parent.applyPressure(collisionForce)
+            }
+            if (satBoundary.parent instanceof Piece) {
+                satBoundary.parent.applyPressure(collisionForce)
+            }
 
-        o0.x -= register0.x * kFriction * k0
-        o0.y -= register0.y * kFriction * k0
-        o1.x -= register0.x * kFriction * k1
-        o1.y -= register0.y * kFriction * k1
+            //if (kFriction) {
+            register0.set(
+                pp.x - po.x - (p0.x + p1.x - o0.x - o1.x) * 0.5,
+                pp.y - po.y - (p0.y + p1.y - o0.y - o1.y) * 0.5
+            )
+            register1.set(-satAxis.y, satAxis.x)
+            register0.setMultiplyScalar(register1, register0.dot(register1))
 
-        po.x += register0.x * kFriction * m1
-        po.y += register0.y * kFriction * m1
-        //}
-    }
+            o0.x -= register0.x * kFriction * k0
+            o0.y -= register0.y * kFriction * k0
+            o1.x -= register0.x * kFriction * k1
+            o1.y -= register0.y * kFriction * k1
+
+            po.x += register0.x * kFriction * m1
+            po.y += register0.y * kFriction * m1
+            //}
+        }
 
     return [sat, resolve]
 } ()) as [(b0: Body, b1: Body) => boolean, () => void]

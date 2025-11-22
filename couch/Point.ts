@@ -29,13 +29,26 @@ class Point {
         // screen limits
         if (p.y < -100) p.y = -100
 
-        else if (p.y >= canvas.height + 250) {
-            p.x -= (p.x - o.x) * kFrictionGround
+        else if (p.y >= canvas.height - 1) {
+            // 重力反弹机制
+            const velocityY = p.y - o.y
             p.y = canvas.height - 1
+            o.y = p.y + velocityY * bounceCoefficient
+            p.x -= (p.x - o.x) * kFrictionGround
         }
 
-        if (p.x < 0) p.x = 0
+        if (p.x < 0) {
+            // 左右边界反弹
+            const velocityX = p.x - o.x
+            p.x = 0
+            o.x = p.x + velocityX * bounceCoefficient
+        }
 
-        else if (p.x >= canvas.width) p.x = canvas.width - 1
+        else if (p.x >= canvas.width - 1) {
+            // 左右边界反弹
+            const velocityX = p.x - o.x
+            p.x = canvas.width - 1
+            o.x = p.x + velocityX * bounceCoefficient
+        }
     }
 }
