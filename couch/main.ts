@@ -30,8 +30,10 @@ function mainloop() {
     let addPieces = false
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length; ++i) {
-        const b = bodies[i] as Piece
-        //if (!(b instanceof Piece)) continue
+        const b = bodies[i]
+        
+        // 只处理Piece类型的物体，跳过家具
+        if (!(b instanceof Piece)) continue
 
         if (b.center.y >= cheight + b.r) {
             constraints = constraints.filter(c => c.parent != b)
@@ -55,8 +57,10 @@ function mainloop() {
     }
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length - 1; ++i) {
-        const b = bodies[i] as Piece
-        //if (!(b instanceof Piece)) continue
+        const b = bodies[i]
+        
+        // 只处理Piece类型的物体，跳过家具
+        if (!(b instanceof Piece)) continue
 
         const attractDistance = 2.5 * b.r
         let minDistance = 99999
@@ -64,9 +68,9 @@ function mainloop() {
         let index = 0
 
         for (let j = i + 1; j < bodies.length; ++j) {
-            const bb = bodies[j] as Piece
+            const bb = bodies[j]
             //if (!(bb instanceof Piece)) continue
-            if (b.n != bb.n) continue
+            if (!(bb instanceof Piece) || b.n != bb.n) continue
 
             const distance = b.center.distance(bb.center)
             if (distance < attractDistance && distance < minDistance) {
@@ -153,6 +157,11 @@ function mainloop() {
         context.lineTo(pointer.x, pointer.y)
         context.strokeStyle = '#FFD600'
         context.stroke()
+    }
+
+    // 处理家具输入
+    if (typeof handleFurnitureInput === 'function') {
+        handleFurnitureInput();
     }
 
     requestAnimationFrame(mainloop)

@@ -24,10 +24,46 @@
                     ⭐️ REVEL IN GLORY <small>(optional but recommended)</small>
                 </p>
                 <div id=start>NEW GAME</div>
+                <div id=custom-scene>自定义场景</div>
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
                     <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                </div>
+            </div>
+            
+            <!-- 场景编辑器界面 -->
+            <div id=scene-editor style=display:none>
+                <div id=editor-header>
+                    <h1>场景编辑器</h1>
+                    <div id=save-scene>保存场景</div>
+                    <div id=load-scene>加载场景</div>
+                    <div id=start-game>开始游戏</div>
+                    <div id=back-to-menu>返回菜单</div>
+                </div>
+                
+                <div id=editor-content>
+                    <div id=furniture-library>
+                        <h2>家具库</h2>
+                        <div id=furniture-items></div>
+                    </div>
+                    
+                    <div id=scene-canvas-container>
+                        <canvas id=scene-canvas></canvas>
+                        <div id=editor-instructions>
+                            <p>拖拽家具到场景中</p>
+                            <p>选中家具后：</p>
+                            <p>R键旋转 | +/-键缩放 | Delete键删除</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id=load-scene-modal style=display:none>
+                    <div id=modal-content>
+                        <h2>加载场景</h2>
+                        <div id=scene-list></div>
+                        <div id=close-modal>关闭</div>
+                    </div>
                 </div>
             </div>
             <div id=end style=display:none>
@@ -57,6 +93,8 @@
         <script src=debounce.js></script>
         <script src=game.js></script>
         <script src=main.js></script>
+        <script src=Furniture.js></script>
+        <script src=SceneEditor.js></script>
         <script src=music/sonant.js></script>
         <script src=music/song.js></script>
         <script src=pointer.js></script>
