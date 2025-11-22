@@ -61,6 +61,29 @@ class Piece extends Body {
             context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
         }
 
+        // Check if mouse is hovering
+        const isHovered = context.isPointInPath(pointer.x, pointer.y)
+        
+        if (isHovered) {
+            // Highlight effect
+            context.fillStyle = 'rgba(255, 255, 255, 0.3)'
+            context.fill()
+            
+            // Slight scale effect
+            context.save()
+            context.translate(this.center.x, this.center.y)
+            context.scale(1.1, 1.1)
+            context.translate(-this.center.x, -this.center.y)
+            
+            context.beginPath()
+            context.moveTo(0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
+            for (let i = 1; i <= this.positions.length; ++i) {
+                p0 = this.positions[i % this.positions.length]
+                p1 = this.positions[(i + 1) % this.positions.length]
+                context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
+            }
+        }
+
         context.fillStyle = FILL_COLOR[this.n]
         context.fill()
 
@@ -74,6 +97,10 @@ class Piece extends Body {
         context.fillText('' + this.n, 0, 0)
 
         context.restore()
+        
+        if (isHovered) {
+            context.restore()
+        }
 
         this.drag()
     }

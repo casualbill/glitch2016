@@ -7,21 +7,105 @@ const kFriction = 0.9
 const kFrictionGround = 0.6
 const kForceDrag = 0.24
 
+// Mouse interaction settings
+let mouseInteractionEnabled = true
+let mouseSensitivity = 1.0
+
+// Mouse state
+let mouseDownTime = 0
+let mouseDownPosition = new Vec2
+let mouseLastPosition = new Vec2
+let mouseMoveSpeed = 0
+
+// Keyboard state
+let shiftPressed = false
+let ctrlPressed = false
+let altPressed = false
+
+// Camera settings
+let cameraScale = 1.0
+let cameraOffset = new Vec2
+
+// Force field settings
+let forceFieldActive = false
+let forceFieldPoints = [] as Vec2[]
+
+// Wind field settings
+let windFieldActive = false
+let windFieldPoints = [] as Vec2[]
+
 let bodies = [] as Body[]
 let vertices = [] as Point[]
 let constraints = [] as Constraint[]
 
 let draggingPoint: Point | null = null
+let draggedBody: Body | null = null
+let rotationStartAngle = 0
 
 const register0 = new Vec2
 const register1 = new Vec2
+const register2 = new Vec2
 
 const count: { [n: number]: number } = {}
 
 //const numberOfCushions = 3
 
 function mainloop() {
-    context.clearRect(0, 0, cwidth, cheight)
+    // Update mouse state
+    mouseMoveSpeed = pointer.distance(mouseLastPosition)
+    mouseLastPosition.set(pointer.x, pointer.y)
+
+    // Clear canvas with camera transformation
+    context.save()
+    context.translate(cameraOffset.x, cameraOffset.y)
+    context.scale(cameraScale, cameraScale)
+    context.clearRect(-cameraOffset.x, -cameraOffset.y, cwidth / cameraScale, cheight / cameraScale)
+
+    // Apply force field
+    if (forceFieldActive && forceFieldPoints.length > 0) {
+        const forceFieldCenter = forceFieldPoints[forceFieldPoints.length - 1]
+        const forceFieldStrength = Math.min(forceFieldPoints[0].distance(forceFieldCenter) * 0.1, 50)
+        
+        for (let b of bodies) {
+            if (b instanceof Piece) {
+                register0.setSubtract(b.center, forceFieldCenter)
+                const distance = register0.length()
+                if (distance < 200) {
+                    const force = register0.normalize().multiplyScalar(forceFieldStrength * (1 - distance / 200))
+                    for (let p of b.vertices) {
+                        p.position.add(force)
+                    }
+                }
+            }
+        }
+    }
+
+    // Apply wind field
+    if (windFieldActive && windFieldPoints.length > 1) {
+        for (let i = 1; i < windFieldPoints.length; ++i) {
+            const p0 = windFieldPoints[i - 1]
+            const p1 = windFieldPoints[i]
+            const windDirection = register0.setSubtract(p1, p0).normalize()
+            const windStrength = Math.min(p0.distance(p1) * 0.05, 10)
+            
+            for (let b of bodies) {
+                if (b instanceof Piece) {
+                    const distance = b.center.distanceToLine(p0, p1)
+                    if (distance < 100) {
+                        const force = windDirection.multiplyScalar(windStrength * (1 - distance / 100))
+                        for (let p of b.vertices) {
+                            p.position.add(force)
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Limit wind field points
+        if (windFieldPoints.length > 20) {
+            windFieldPoints.shift()
+        }
+    }
 
     for (let p of vertices) {
         p.integrate()
@@ -120,9 +204,32 @@ function mainloop() {
         addPiecesRateLimit()
     }
 
-    if (draggingPoint) {
-        draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
-        draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+    if (draggingPoint && draggedBody) {
+        if (shiftPressed) {
+            // Rotate body
+            const currentAngle = Math.atan2(pointer.y - draggedBody.center.y, pointer.x - draggedBody.center.x)
+            const rotationDelta = currentAngle - rotationStartAngle
+            
+            for (let p of draggedBody.vertices) {
+                register0.setSubtract(p.position, draggedBody.center)
+                register0.rotate(rotationDelta)
+                register0.add(draggedBody.center)
+                p.position.set(register0.x, register0.y)
+            }
+            
+            rotationStartAngle = currentAngle
+        } else if (ctrlPressed) {
+            // Stretch for catapult
+            register0.setSubtract(pointer, draggedBody.center)
+            const stretchDistance = Math.min(register0.length(), 200)
+            register0.normalize().multiplyScalar(stretchDistance)
+            
+            draggingPoint.position.set(draggedBody.center.x + register0.x, draggedBody.center.y + register0.y)
+        } else {
+            // Normal drag
+            draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
+            draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+        }
     }
 
     for (let n = 0; n < kNumIterations; ++n) {
@@ -154,6 +261,33 @@ function mainloop() {
         context.strokeStyle = '#FFD600'
         context.stroke()
     }
+
+    // Draw force field
+    if (forceFieldActive && forceFieldPoints.length > 0) {
+        const forceFieldCenter = forceFieldPoints[forceFieldPoints.length - 1]
+        const forceFieldStrength = Math.min(forceFieldPoints[0].distance(forceFieldCenter) * 0.1, 50)
+        const radius = forceFieldStrength * 4
+        
+        context.beginPath()
+        context.arc(forceFieldCenter.x, forceFieldCenter.y, radius, 0, Math.PI * 2)
+        context.strokeStyle = 'rgba(255, 0, 0, 0.5)'
+        context.lineWidth = 2
+        context.stroke()
+    }
+
+    // Draw wind field
+    if (windFieldActive && windFieldPoints.length > 1) {
+        context.beginPath()
+        context.moveTo(windFieldPoints[0].x, windFieldPoints[0].y)
+        for (let i = 1; i < windFieldPoints.length; ++i) {
+            context.lineTo(windFieldPoints[i].x, windFieldPoints[i].y)
+        }
+        context.strokeStyle = 'rgba(0, 255, 255, 0.5)'
+        context.lineWidth = 3
+        context.stroke()
+    }
+
+    context.restore()
 
     requestAnimationFrame(mainloop)
 }
