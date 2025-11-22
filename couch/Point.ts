@@ -26,11 +26,14 @@ class Point {
 
         o.set(x, y)
 
+        // 应用天气对摩擦力的影响
+        const weatherParams = weatherSystem.getPhysicsParams();
+
         // screen limits
         if (p.y < -100) p.y = -100
 
         else if (p.y >= canvas.height + 250) {
-            p.x -= (p.x - o.x) * kFrictionGround
+            p.x -= (p.x - o.x) * kFrictionGround * weatherParams.friction
             p.y = canvas.height - 1
         }
 

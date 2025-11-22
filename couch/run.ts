@@ -59,6 +59,24 @@ function initMainMenu() {
         paintBackground()
     })
 
+    // 天气效果开关
+    const weatherToggle = <HTMLInputElement>document.getElementById('w')
+    weatherToggle.addEventListener('change', event => {
+        weatherSystem.toggleWeatherEnabled()
+        paintBackground()
+    })
+
+    // 天气类型选择
+    const weatherTypeSelect = <HTMLSelectElement>document.getElementById('weatherType')
+    weatherTypeSelect.addEventListener('change', event => {
+        weatherSystem.setWeather(weatherTypeSelect.value)
+        paintBackground()
+    })
+
+    // 初始化天气设置
+    weatherToggle.checked = weatherSystem.isWeatherEnabled()
+    weatherTypeSelect.value = weatherSystem.getCurrentWeather()
+
     container.removeChild(loadingScreen)
     if (music) music.play()
 }

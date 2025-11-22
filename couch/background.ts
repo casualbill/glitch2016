@@ -9,10 +9,18 @@ function initBackground() {
 function paintBackground() {
     backcontext.clearRect(0, 0, cwidth, cheight)
 
+    // 渲染天气背景
+    weatherSystem.render(backcontext);
+
     backcontext.save()
 
-    backcontext.shadowColor = 'rgba(0,0,0,0.4)'
-    backcontext.shadowBlur = 25
+    // 应用天气对阴影的影响
+    const weatherParams = weatherSystem.getPhysicsParams();
+    const currentWeather = weatherSystem.getCurrentWeather();
+    const weatherConfig = weatherSystem.getWeatherConfig(currentWeather);
+
+    backcontext.shadowColor = `rgba(0,0,0,${weatherConfig.shadowOpacity})`
+    backcontext.shadowBlur = weatherConfig.shadowBlur
 
     backCushion!.paint(backcontext, '#0091EA')
 
