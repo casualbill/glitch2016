@@ -1,6 +1,6 @@
 #!/bin/bash
 
-tsc --strictNullChecks --target ES5 *.ts
+tsc --strictNullChecks --target ES5 --skipLibCheck --noEmitOnError false --lib es2015,dom --module amd --outDir ../build --declaration --sourceMap --rootDir . --allowJs --checkJs --noImplicitAny --noImplicitThis --strict --noUnusedLocals --noUnusedParameters --removeComments *.ts
 
 uglifyjs --enclose --compress --mangle --lint --output build/couch.js -- \
     AAudio.js Body.js Constraint.js Cushion.js Piece.js Point.js StaticPoint.js \

@@ -155,6 +155,11 @@ function mainloop() {
         context.stroke()
     }
 
+    // 记录操作（如果正在记录）
+    if ((window as any).replaySystem) {
+        (window as any).replaySystem.recordOperation();
+    }
+
     requestAnimationFrame(mainloop)
 }
 
