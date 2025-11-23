@@ -4,8 +4,8 @@ class Constraint {
     parent: Body
     v0: Point
     v1: Point
-    p0: Vec2
-    p1: Vec2
+    p0: Vec3
+    p1: Vec3
     length: number
     stiffness: number
     isBoundary: boolean

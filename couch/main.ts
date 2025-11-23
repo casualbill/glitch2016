@@ -1,8 +1,29 @@
 /// <reference path="couch.d.ts" />
 
-const kGravity = 0.6
-const kAttractiveForce = 0.1
-const kNumIterations = 40
+
+
+// 声明全局函数
+declare function updateMesh(body: Body): void
+declare function removeMesh(body: Body): void
+declare function renderThree(): void
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 const kFriction = 0.9
 const kFrictionGround = 0.6
 const kForceDrag = 0.24
@@ -13,19 +34,19 @@ let constraints = [] as Constraint[]
 
 let draggingPoint: Point | null = null
 
-const register0 = new Vec2
-const register1 = new Vec2
+const register0 = new Vec3
+const register1 = new Vec3
 
 const count: { [n: number]: number } = {}
 
 //const numberOfCushions = 3
 
 function mainloop() {
-    context.clearRect(0, 0, cwidth, cheight)
-
     for (let p of vertices) {
         p.integrate()
     }
+
+
 
     let addPieces = false
 
@@ -42,6 +63,7 @@ function mainloop() {
                 pointer.dragging = false
             }
 
+            removeMesh(b)
             bodies.splice(i, 1)
 
             --count[b.n]
@@ -80,16 +102,19 @@ function mainloop() {
 
         const x = 0.5 * (b.center.x + other.center.x)
         const y = 0.5 * (b.center.y + other.center.y)
+        const z = 0.5 * (b.center.z + other.center.z)
 
         if (minDistance > 2 * b.r) {
             for (let p of b.positions) {
                 p.x += (x - p.x) * kAttractiveForce
                 p.y += (y - p.y) * kAttractiveForce
+                p.z += (z - p.z) * kAttractiveForce
             }
 
             for (let p of other.positions) {
                 p.x += (x - p.x) * kAttractiveForce
                 p.y += (y - p.y) * kAttractiveForce
+                p.z += (z - p.z) * kAttractiveForce
             }
         }
         else {
@@ -101,8 +126,10 @@ function mainloop() {
                 pointer.dragging = false
             }
 
+            removeMesh(b)
+            removeMesh(other)
             bodies.splice(index, 1)
-            bodies[i] = new Piece(x, y, b.n << 1, false)
+            bodies[i] = new Piece(x, y, z, b.n << 1, false)
 
             count[b.n] -= 2
 
@@ -123,6 +150,8 @@ function mainloop() {
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
         draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+        // 简单的z轴拖拽控制
+        draggingPoint.position.z += (pointer.z - draggingPoint.position.z) * kForceDrag * 0.5
     }
 
     for (let n = 0; n < kNumIterations; ++n) {
@@ -137,25 +166,19 @@ function mainloop() {
         for (let i = 0; i < bodies.length - 1; ++i) {
             for (let j = i + 1; j < bodies.length; ++j) {
                 if (sat(bodies[i], bodies[j])) {
-                    resolve()
+                    resolve(bodies[i], bodies[j])
                 }
             }
         }
     }
 
+    // 更新3D模型
     for (let b of bodies) {
-        b.paint(context)
+        updateMesh(b)
     }
 
-    if (draggingPoint) {
-        context.beginPath()
-        context.moveTo(draggingPoint.position.x, draggingPoint.position.y)
-        context.lineTo(pointer.x, pointer.y)
-        context.strokeStyle = '#FFD600'
-        context.stroke()
-    }
-
-    requestAnimationFrame(mainloop)
+    // 渲染3D场景
+    renderThree()
 }
 
 function spawnLocation() {
@@ -165,24 +188,23 @@ function spawnLocation() {
 const addPiecesRateLimit = debounce(function () {
     const has256 = count[256] || count[512] || count[1024]
 
+    // 随机z位置
+    const z = (Math.random() - 0.5) * 100
+
     if (count[2]) {
-        new Piece(spawnLocation())
-    }
-    else if (count[4]) {
-        new Piece(spawnLocation(), -44, 4)
-    }
-    else if (has256) {
+        new Piece(spawnLocation(), -40, z)
+    } else if (count[4]) {
+        new Piece(spawnLocation(), -44, z, 4)
+    } else if (has256) {
         if (count[8]) {
-            new Piece(spawnLocation(), -48, 8)
+            new Piece(spawnLocation(), -48, z, 8)
+        } else {
+            new Piece(0.35 * cwidth, -44, -20, 4)
+            new Piece(0.65 * cwidth, -44, 20, 4)
         }
-        else {
-            new Piece(0.35 * cwidth, -44, 4)
-            new Piece(0.65 * cwidth, -44, 4)
-        }
-    }
-    else {
-        new Piece(0.35 * cwidth)
-        new Piece(0.65 * cwidth)
+    } else {
+        new Piece(0.35 * cwidth, -40, -20)
+        new Piece(0.65 * cwidth, -40, 20)
     }
 
     aa.play('new')
@@ -192,20 +214,23 @@ let couch: Cushion | null = null
 let armrest0: Cushion | null = null
 let armrest1: Cushion | null = null
 
+
+
 function init() {
+    initThree()
     for (let n = 2; n <= 2048; n *= 2) {
         count[n] = 0
     }
 
-    couch = new Cushion(280, 480, 400, 60)
-    armrest0 = new Cushion(220, 420, 60, 120)
-    armrest1 = new Cushion(680, 420, 60, 120)
+    couch = new Cushion(280, 480, 0, 400, 60)
+    armrest0 = new Cushion(220, 420, -50, 60, 120)
+    armrest1 = new Cushion(680, 420, 50, 60, 120)
 
     new Constraint(couch, couch.handle0, armrest0.handle0, 0.1)
     new Constraint(couch, couch.handle1, armrest1.handle1, 0.1)
 
     const y = cheight * 0.5
 
-    new Piece(0.35 * cwidth, y)
-    new Piece(0.65 * cwidth, y)
+    new Piece(0.35 * cwidth, y, -20)
+    new Piece(0.65 * cwidth, y, 20)
 }

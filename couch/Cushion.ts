@@ -6,15 +6,15 @@ class Cushion extends Body {
 
     static chamfer = 10
 
-    constructor(x: number, y: number, width: number, height: number, append: boolean = true) {
+    constructor(x: number, y: number, z: number = 0, width: number, height: number, append: boolean = true) {
         super(250)
 
-        const p0 = this.handle0 = new Point(this, x, y + Cushion.chamfer)
-        const p1 = new Point(this, x + Cushion.chamfer, y)
-        const p2 = new Point(this, x + width - Cushion.chamfer, y)
-        const p3 = this.handle1 = new Point(this, x + width, y + Cushion.chamfer)
-        const p4 = new StaticPoint(this, x + width, y + height)
-        const p5 = new StaticPoint(this, x, y + height)
+        const p0 = this.handle0 = new Point(this, x, y + Cushion.chamfer, z)
+        const p1 = new Point(this, x + Cushion.chamfer, y, z)
+        const p2 = new Point(this, x + width - Cushion.chamfer, y, z)
+        const p3 = this.handle1 = new Point(this, x + width, y + Cushion.chamfer, z)
+        const p4 = new StaticPoint(this, x + width, y + height, z)
+        const p5 = new StaticPoint(this, x, y + height, z)
 
         new Constraint(this, p0, p1, 0.1, true)
         new Constraint(this, p1, p2, 0.1, true)

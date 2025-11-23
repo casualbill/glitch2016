@@ -3,7 +3,7 @@
 let backCushion: Cushion | null = null
 
 function initBackground() {
-    backCushion = new Cushion(255, 360, 450, 180, false)
+    backCushion = new Cushion(255, 360, 450, 180, 0)
 }
 
 function paintBackground() {

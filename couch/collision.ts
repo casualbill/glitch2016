@@ -2,7 +2,7 @@
 
 const [sat, resolve] = (function () {
     let satDistance: number
-    const satAxis = new Vec2
+    const satAxis = new Vec3
     let satBoundary: Constraint
     let satPoint: Point
 
@@ -17,7 +17,7 @@ const [sat, resolve] = (function () {
 
         for (let b of [b0, b1]) {
             for (let boundary of b.boundaries) {
-                register0.setNormal(boundary.p0, boundary.p1)
+                register0.setNormal(boundary.p0, boundary.p1, boundary.p0)
                 b0.project(register0)
                 b1.project(register0)
 

@@ -5,7 +5,7 @@ Cushion.js
 Piece.js
 Point.js
 StaticPoint.js
-Vec2.js
+Vec3.js
 background.js
 canvas.js
 collision.js
