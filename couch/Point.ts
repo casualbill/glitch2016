@@ -26,6 +26,9 @@ class Point {
 
         o.set(x, y)
 
+        // 应用变形效果
+        deformationManager.applyDeformation(this)
+
         // screen limits
         if (p.y < -100) p.y = -100
 

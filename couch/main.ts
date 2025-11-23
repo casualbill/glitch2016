@@ -23,6 +23,9 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新变形管理器
+    deformationManager.update()
+
     for (let p of vertices) {
         p.integrate()
     }
@@ -109,6 +112,11 @@ function mainloop() {
             aa.play('bip')
 
             addPieces = true
+
+            // 触发变形效果（如果合并的数字 >= 128）
+            if (b.n >= 64) { // b.n << 1 >= 128
+                deformationManager.tryTriggerDeformation(b.n << 1);
+            }
 
             if (b.n == 1024) {
                 gameover()
