@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import { initIndirectControl, updateIndirectControl, paintIndirectControl } from './IndirectControl';
 
 const kGravity = 0.6
 const kAttractiveForce = 0.1
@@ -120,6 +121,9 @@ function mainloop() {
         addPiecesRateLimit()
     }
 
+    // 更新间接操控
+    updateIndirectControl()
+
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
         draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
@@ -146,6 +150,9 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制间接操控元素
+    paintIndirectControl(context)
 
     if (draggingPoint) {
         context.beginPath()
@@ -208,4 +215,7 @@ function init() {
 
     new Piece(0.35 * cwidth, y)
     new Piece(0.65 * cwidth, y)
+    
+    // 初始化间接操控功能
+    initIndirectControl()
 }
