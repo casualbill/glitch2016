@@ -1,0 +1,22 @@
+{
+  "name": "couch-2048-multiplayer",
+  "version": "1.0.0",
+  "description": "Multiplayer version of Couch 2048 game",
+  "main": "index.html",
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "cp -r couch/*.css couch/*.html couch/*.json couch/build/ couch/music/ dist/",
+    "dev": "tsc --watch",
+    "server": "cd server && go run main.go",
+    "start": "npm run build && npm run server"
+  },
+  "keywords": ["2048", "game", "multiplayer", "websocket"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^4.0.0"
+  },
+  "dependencies": {
+    "@types/node": "^14.0.0"
+  }
+}
