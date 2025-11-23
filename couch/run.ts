@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import multiplayer from './multiplayer'
 
 let music: HTMLAudioElement | null = null
 
@@ -15,8 +16,7 @@ function initMusic() {
 if (!isMobile) {
     try {
         initMusic()
-    }
-    catch (err) {
+    } catch (err) {
     }
 }
 
@@ -34,8 +34,7 @@ function initMainMenu() {
         if (musicToggle.checked) {
             music.currentTime = 0
             music.play()
-        }
-        else music.pause()
+        } else music.pause()
     })
 
     soundToggle.addEventListener('change', event => {
@@ -66,8 +65,10 @@ function initMainMenu() {
 handleResize()
 
 initMainMenu()
-init()
 initBackground()
+
+// Initialize multiplayer screen instead of single player game
+multiplayer.initMultiplayerScreen()
 
 requestAnimationFrame(mainloop)
 paintBackground()

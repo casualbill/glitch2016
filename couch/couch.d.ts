@@ -1,3 +1,4 @@
+/// <reference path="globals.d.ts" />
 /// <reference path="AAudio.ts" />
 /// <reference path="Body.ts" />
 /// <reference path="Constraint.ts" />
