@@ -1,15 +1,17 @@
 /// <reference path="couch.d.ts" />
 
-interface IPointer extends IVec2 {
+interface IPointer extends IVec3 {
     dragging: boolean
     x: number
     y: number
+    z: number
 }
 
 const pointer: IPointer = {
     dragging: false,
     x: 0,
     y: 0,
+    z: 0,
 }
 
 interface IPointerEvent {

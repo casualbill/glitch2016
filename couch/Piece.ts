@@ -18,7 +18,7 @@ class Piece extends Body {
     r: number
     font: string
 
-    constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
+    constructor(x: number, y: number = -40, z: number = 0, n: number = 2, append: boolean = true) {
         super(1 + 0.2 * Math.log10(n))
 
         ++count[this.n = n]
@@ -30,7 +30,7 @@ class Piece extends Body {
 
         for (let i = 0; i < nPoints; ++i) {
             let a = i * aStep
-            new Point(this, x + this.r * Math.cos(a), y + this.r * Math.sin(a))
+            new Point(this, x + this.r * Math.cos(a), y + this.r * Math.sin(a), z)
         }
 
         for (let i = 0; i < nPoints - 1; ++i) {
