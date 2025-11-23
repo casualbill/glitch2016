@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+/// <reference path="Monster.ts" />
 
 let music: HTMLAudioElement | null = null
 

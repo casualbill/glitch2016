@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+/// <reference path="Monster.ts" />
 
 const kGravity = 0.6
 const kAttractiveForce = 0.1
@@ -29,28 +30,57 @@ function mainloop() {
 
     let addPieces = false
 
+    // 更新怪物和武器
+    for (let body of bodies) {
+        if (body instanceof window.Monster) {
+            body.update()
+        } else if (body instanceof window.Weapon) {
+            body.update()
+        }
+    }
+
+    // 更新怪物生成管理器
+    window.MonsterSpawner.update()
+
     for (let i = 3 /*numberOfCushions*/; i < bodies.length; ++i) {
-        const b = bodies[i] as Piece
-        //if (!(b instanceof Piece)) continue
+        const b = bodies[i]
+        
+        if (b instanceof Piece) {
+            if (b.center.y >= cheight + b.r) {
+                constraints = constraints.filter(c => c.parent != b)
+                vertices = vertices.filter(p => p.parent != b)
 
-        if (b.center.y >= cheight + b.r) {
-            constraints = constraints.filter(c => c.parent != b)
-            vertices = vertices.filter(p => p.parent != b)
+                if (draggingPoint && draggingPoint.parent == b) {
+                    draggingPoint = null
+                    pointer.dragging = false
+                }
 
-            if (draggingPoint && draggingPoint.parent == b) {
-                draggingPoint = null
-                pointer.dragging = false
+                bodies.splice(i, 1)
+
+                --count[b.n]
+
+                aa.play('die')
+
+                addPieces = true
+
+                --i
             }
-
-            bodies.splice(i, 1)
-
-            --count[b.n]
-
-            aa.play('die')
-
-            addPieces = true
-
-            --i
+        } else if (b instanceof window.Weapon) {
+            // 检查玩家是否点击了武器
+            if (pointer.dragging && context.isPointInPath(pointer.x, pointer.y)) {
+                if (window.playerMonster) {
+                    window.playerMonster.拾取武器(b)
+                }
+                pointer.dragging = false
+                draggingPoint = null
+            }
+        } else if (b instanceof window.Monster) {
+            // 检查玩家是否点击了怪物（控制怪物）
+            if (pointer.dragging && context.isPointInPath(pointer.x, pointer.y)) {
+                window.playerMonster = b
+                pointer.dragging = false
+                draggingPoint = null
+            }
         }
     }
 
@@ -110,6 +140,9 @@ function mainloop() {
 
             addPieces = true
 
+            // 尝试生成怪物
+            window.MonsterSpawner.尝试生成怪物(b.n << 1)
+
             if (b.n == 1024) {
                 gameover()
             }
@@ -153,6 +186,13 @@ function mainloop() {
         context.lineTo(pointer.x, pointer.y)
         context.strokeStyle = '#FFD600'
         context.stroke()
+    }
+
+    // 绘制玩家控制提示
+    if (window.playerMonster) {
+        context.font = '14px Arial'
+        context.fillStyle = '#fff'
+        context.fillText('你正在控制怪物！点击攻击，按数字键切换武器', 10, 20)
     }
 
     requestAnimationFrame(mainloop)
@@ -208,4 +248,7 @@ function init() {
 
     new Piece(0.35 * cwidth, y)
     new Piece(0.65 * cwidth, y)
+    
+    // 初始化怪物系统
+    window.initMonsterSystem()
 }
