@@ -96,6 +96,82 @@ p {
     }
 }
 
+#energy-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 200px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 20px;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+#energy-bar {
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+#energy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+#energy-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font: 300 20px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#rewind-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: #FF9800;
+    color: white;
+    font: 300 24px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    padding: 15px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#rewind-button:hover:not(:disabled) {
+    background: #FFA726;
+}
+
+#rewind-button:disabled {
+    background: #9E9E9E;
+    cursor: not-allowed;
+}
+
+#rewind-cooldown {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font: 300 36px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
 #menu {
     position: absolute;
     right: 0;
