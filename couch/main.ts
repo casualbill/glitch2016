@@ -110,6 +110,11 @@ function mainloop() {
 
             addPieces = true
 
+            // Create gravity field if the new piece is 128 or larger
+            if (b.n << 1 >= 128) {
+                GravityField.createRandomField(x, y);
+            }
+
             if (b.n == 1024) {
                 gameover()
             }
@@ -146,6 +151,10 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // Update and draw gravity fields
+    GravityField.update();
+    GravityField.drawAll(context);
 
     if (draggingPoint) {
         context.beginPath()

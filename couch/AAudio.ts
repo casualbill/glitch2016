@@ -48,7 +48,8 @@ class AAudio {
 
 const aa = new AAudio
 
-const isMobile = navigator.userAgent.match(/Android|iPhone|iPad/i) != null
+// 从run.ts中导入isMobile变量
+// const isMobile = navigator.userAgent.match(/Android|iPhone|iPad/i) != null
 
 if (isMobile) {
     aa.on = false
