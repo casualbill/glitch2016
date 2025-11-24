@@ -22,7 +22,11 @@ class Point {
         const y = p.y
 
         p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        
+        // Apply gravity (either global or from local gravity fields)
+        const gravity = GravityField.getGravityForPoint(p);
+        p.y += p.y - o.y + gravity.y;
+        p.x += gravity.x;
 
         o.set(x, y)
 

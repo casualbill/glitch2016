@@ -1,4 +1,19 @@
-/// <reference path="couch.d.ts" />
+/// <reference path="./couch.d.ts" />
+
+// 添加Math.log10和Math.log2的polyfill
+if (!Math.log10) {
+    Math.log10 = function(x) {
+        return Math.log(x) / Math.LN10;
+    };
+}
+if (!Math.log2) {
+    Math.log2 = function(x) {
+        return Math.log(x) / Math.LN2;
+    };
+}
+
+// 从AAudio.ts中复制isMobile变量的声明
+const isMobile = navigator.userAgent.match(/Android|iPhone|iPad/i) != null
 
 let music: HTMLAudioElement | null = null
 
@@ -59,15 +74,22 @@ function initMainMenu() {
         paintBackground()
     })
 
+    // Gravity field toggle
+    const gravityToggle = <HTMLInputElement>document.getElementById('g')
+    gravityToggle.addEventListener('change', event => {
+        GravityField.active = gravityToggle.checked
+    })
+    GravityField.active = gravityToggle.checked
+
     container.removeChild(loadingScreen)
     if (music) music.play()
 }
 
-handleResize()
-
-initMainMenu()
+// 修复变量声明顺序：先初始化再使用
 init()
 initBackground()
+initMainMenu()
+handleResize()
 
 requestAnimationFrame(mainloop)
 paintBackground()
