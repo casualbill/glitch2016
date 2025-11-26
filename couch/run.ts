@@ -69,5 +69,7 @@ initMainMenu()
 init()
 initBackground()
 
+// 截图和录像功能将在页面加载完成后自动初始化
+
 requestAnimationFrame(mainloop)
 paintBackground()

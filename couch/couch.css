@@ -164,3 +164,78 @@ body.mobile #menu > * {
 #q + label {
     display: inline !important;
 }
+
+.control-btn {
+    position: absolute;
+    top: 10px;
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 10px 20px;
+    z-index: 1000;
+}
+
+#screenshot-btn {
+    right: 120px;
+}
+
+#record-btn {
+    right: 10px;
+}
+
+#record-btn.recording {
+    background: #FF5252;
+    color: #fff;
+    animation: blink 1s infinite;
+}
+
+#recording-indicator {
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 2px;
+    color: #fff;
+    font-size: 18px;
+    padding: 5px 10px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+}
+
+#recording-dot {
+    width: 10px;
+    height: 10px;
+    background: #FF5252;
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.3; }
+}
+
+#selection-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    display: none;
+}
+
+#selection-rectangle {
+    position: absolute;
+    border: 2px solid #E1FF5F;
+    background: rgba(225, 255, 95, 0.1);
+    z-index: 10000;
+    display: none;
+}
