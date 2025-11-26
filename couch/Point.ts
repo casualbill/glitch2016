@@ -21,8 +21,16 @@ class Point {
         const x = p.x
         const y = p.y
 
+        // Apply gravity with float prop effect
+        let gravity = kGravity
+        for (let prop of playerProps) {
+            if (prop.type === PropType.Float && prop.isEffectActive()) {
+                gravity *= 0.2
+            }
+        }
+
         p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        p.y += p.y - o.y + gravity
 
         o.set(x, y)
 
