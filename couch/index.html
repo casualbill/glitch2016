@@ -24,10 +24,41 @@
                     ⭐️ REVEL IN GLORY <small>(optional but recommended)</small>
                 </p>
                 <div id=start>NEW GAME</div>
+                <div id=custom-scene>CUSTOM SCENE</div>
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
                     <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                </div>
+            </div>
+            <div id=scene-editor style=display:none>
+                <h1>Scene Editor</h1>
+                <div id=editor-toolbar>
+                    <div id=save-scene>SAVE SCENE</div>
+                    <div id=load-scene>LOAD SCENE</div>
+                    <div id=back-to-menu>BACK TO MENU</div>
+                </div>
+                <div id=furniture-library>
+                    <h2>Furniture Library</h2>
+                    <div class=furniture-item data-type=table>Table</div>
+                    <div class=furniture-item data-type=chair>Chair</div>
+                    <div class=furniture-item data-type=tv-stand>TV Stand</div>
+                    <div class=furniture-item data-type=bookshelf>Bookshelf</div>
+                    <div class=furniture-item data-type=coffee-table>Coffee Table</div>
+                    <div class=furniture-item data-type=vase>Vase</div>
+                </div>
+                <div id=editor-canvas-container>
+                    <canvas id=editor-canvas></canvas>
+                </div>
+                <div id=editor-info>
+                    <p>Instructions:</p>
+                    <ul>
+                        <li>Drag furniture from library to scene</li>
+                        <li>Click to select furniture</li>
+                        <li>Use mouse wheel or R key to rotate</li>
+                        <li>Use + / - keys to scale</li>
+                        <li>Press Delete to remove</li>
+                    </ul>
                 </div>
             </div>
             <div id=end style=display:none>
@@ -48,6 +79,7 @@
         <script src=Constraint.js></script>
         <script src=Cushion.js></script>
         <script src=Piece.js></script>
+        <script src=Furniture.js></script>
         <script src=Point.js></script>
         <script src=StaticPoint.js></script>
         <script src=Vec2.js></script>

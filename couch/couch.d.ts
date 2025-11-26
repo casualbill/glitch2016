@@ -4,6 +4,7 @@
 /// <reference path="Cushion.ts" />
 /// <reference path="Piece.ts" />
 /// <reference path="Point.ts" />
+/// <reference path="Furniture.ts" />
 /// <reference path="StaticPoint.ts" />
 /// <reference path="Vec2.ts" />
 /// <reference path="background.ts" />

@@ -3,6 +3,7 @@
         "noImplicitAny": true,
         "noImplicitThis": true,
         "strictNullChecks": true,
-        "target": "ES5"
+        "target": "ES2017",
+        "lib": ["ES2017", "DOM"]
     }
 }
