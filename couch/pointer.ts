@@ -40,6 +40,28 @@ addEventListener('mouseup', event => {
 
     pointer.dragging = false
     draggingPoint = null
+
+    // 检查是否拾取道具
+    if (propManager.checkPickup(pointer.x, pointer.y)) {
+        return;
+    }
+
+    // 检查是否点击了玩家持有的道具
+    const propSize = 50;
+    const margin = 20;
+    const startX = cwidth - (propManager.maxProps * (propSize + margin) + margin);
+    const startY = margin;
+
+    for (let i = 0; i < propManager.maxProps; i++) {
+        const x = startX + i * (propSize + margin);
+        const y = startY;
+
+        if (pointer.x >= x && pointer.x <= x + propSize && pointer.y >= y && pointer.y <= y + propSize) {
+            // 使用道具
+            propManager.useProp(i, pointer.x, pointer.y);
+            break;
+        }
+    }
 })
 
 document.addEventListener('touchstart', event => {
@@ -61,6 +83,28 @@ document.addEventListener('touchmove', event => {
 document.addEventListener('touchend', event => {
     pointer.dragging = false
     draggingPoint = null
+
+    // 检查是否拾取道具
+    if (propManager.checkPickup(pointer.x, pointer.y)) {
+        return;
+    }
+
+    // 检查是否点击了玩家持有的道具
+    const propSize = 50;
+    const margin = 20;
+    const startX = cwidth - (propManager.maxProps * (propSize + margin) + margin);
+    const startY = margin;
+
+    for (let i = 0; i < propManager.maxProps; i++) {
+        const x = startX + i * (propSize + margin);
+        const y = startY;
+
+        if (pointer.x >= x && pointer.x <= x + propSize && pointer.y >= y && pointer.y <= y + propSize) {
+            // 使用道具
+            propManager.useProp(i, pointer.x, pointer.y);
+            break;
+        }
+    }
 })
 
 document.addEventListener('touchcancel', event => {

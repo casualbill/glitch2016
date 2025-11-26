@@ -4,11 +4,13 @@ class Point {
     parent: Body
     position: Vec2
     oldPosition: Vec2
+    force: Vec2
 
     constructor(parent: Body, x: number, y: number) {
         this.parent = parent
         this.position = new Vec2(x, y)
         this.oldPosition = new Vec2(x, y)
+        this.force = new Vec2(0, 0)
 
         parent.vertices.push(this)
         parent.positions.push(this.position)
@@ -21,8 +23,11 @@ class Point {
         const x = p.x
         const y = p.y
 
-        p.x += p.x - o.x
-        p.y += p.y - o.y + kGravity
+        p.x += p.x - o.x + this.force.x
+        p.y += p.y - o.y + kGravity + this.force.y
+
+        // 重置力
+        this.force.set(0, 0)
 
         o.set(x, y)
 
