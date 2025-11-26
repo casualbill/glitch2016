@@ -102,7 +102,7 @@ function mainloop() {
             }
 
             bodies.splice(index, 1)
-            bodies[i] = new Piece(x, y, b.n << 1, false)
+            bodies[i] = new Piece(x, y, b.n << 1, selectedShape as any, false)
 
             count[b.n] -= 2
 
@@ -166,23 +166,19 @@ const addPiecesRateLimit = debounce(function () {
     const has256 = count[256] || count[512] || count[1024]
 
     if (count[2]) {
-        new Piece(spawnLocation())
-    }
-    else if (count[4]) {
-        new Piece(spawnLocation(), -44, 4)
-    }
-    else if (has256) {
+        new Piece(spawnLocation(), -40, 2, selectedShape as any)
+    } else if (count[4]) {
+        new Piece(spawnLocation(), -44, 4, selectedShape as any)
+    } else if (has256) {
         if (count[8]) {
-            new Piece(spawnLocation(), -48, 8)
+            new Piece(spawnLocation(), -48, 8, selectedShape as any)
+        } else {
+            new Piece(0.35 * cwidth, -44, 4, selectedShape as any)
+            new Piece(0.65 * cwidth, -44, 4, selectedShape as any)
         }
-        else {
-            new Piece(0.35 * cwidth, -44, 4)
-            new Piece(0.65 * cwidth, -44, 4)
-        }
-    }
-    else {
-        new Piece(0.35 * cwidth)
-        new Piece(0.65 * cwidth)
+    } else {
+        new Piece(0.35 * cwidth, cheight * 0.5, 2, selectedShape as any)
+        new Piece(0.65 * cwidth, cheight * 0.5, 2, selectedShape as any)
     }
 
     aa.play('new')
@@ -206,6 +202,6 @@ function init() {
 
     const y = cheight * 0.5
 
-    new Piece(0.35 * cwidth, y)
-    new Piece(0.65 * cwidth, y)
+    new Piece(0.35 * cwidth, y, 2, selectedShape as any)
+    new Piece(0.65 * cwidth, y, 2, selectedShape as any)
 }

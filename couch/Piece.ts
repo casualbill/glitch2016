@@ -13,18 +13,54 @@ function numberOfPoints(r: number) {
     return Math.min((0 | 0.04 * Math.PI * r) << 1, 16)
 }
 
+type Shape = 'circle' | 'square' | 'triangle' | 'trapezoid' | 'rhombus' | 'hexagon';
+
 class Piece extends Body {
     n: number
     r: number
     font: string
+    shape: Shape
 
-    constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
+    constructor(x: number, y: number = -40, n: number = 2, shape: Shape = 'circle', append: boolean = true) {
         super(1 + 0.2 * Math.log10(n))
 
         ++count[this.n = n]
         this.r = 40 + 4 * (Math.log2(n) - 1)
         this.font = `bold ${0.1 * this.r + 28}px 'Segoe UI','Helvetica Neue',sans-serif`
+        this.shape = shape
 
+        // Generate vertices based on shape
+        switch (shape) {
+            case 'circle':
+                this.generateCircleVertices(x, y);
+                break;
+            case 'square':
+                this.generateSquareVertices(x, y);
+                break;
+            case 'triangle':
+                this.generateTriangleVertices(x, y);
+                break;
+            case 'trapezoid':
+                this.generateTrapezoidVertices(x, y);
+                break;
+            case 'rhombus':
+                this.generateRhombusVertices(x, y);
+                break;
+            case 'hexagon':
+                this.generateHexagonVertices(x, y);
+                break;
+        }
+
+        // Generate constraints
+        this.generateConstraints();
+
+        if (append) {
+            this.boundingBox()
+            bodies.push(this)
+        }
+    }
+
+    private generateCircleVertices(x: number, y: number): void {
         const nPoints = numberOfPoints(this.r)
         const aStep = 2 * Math.PI / nPoints
 
@@ -32,17 +68,103 @@ class Piece extends Body {
             let a = i * aStep
             new Point(this, x + this.r * Math.cos(a), y + this.r * Math.sin(a))
         }
+    }
 
-        for (let i = 0; i < nPoints - 1; ++i) {
-            for (let j = i + 1; j < nPoints; ++j) {
-                new Constraint(this, this.vertices[i], this.vertices[j], 0.005, j == i + 1)
-            }
+    private generateSquareVertices(x: number, y: number): void {
+        const halfSide = this.r / Math.sqrt(2)
+        const vertices = [
+            new Vec2(-halfSide, -halfSide),
+            new Vec2(halfSide, -halfSide),
+            new Vec2(halfSide, halfSide),
+            new Vec2(-halfSide, halfSide)
+        ]
+
+        for (let v of vertices) {
+            new Point(this, x + v.x, y + v.y)
+        }
+    }
+
+    private generateTriangleVertices(x: number, y: number): void {
+        const height = this.r * Math.sqrt(3) / 2
+        const vertices = [
+            new Vec2(0, -height / 2),
+            new Vec2(this.r / 2, height / 2),
+            new Vec2(-this.r / 2, height / 2)
+        ]
+
+        for (let v of vertices) {
+            new Point(this, x + v.x, y + v.y)
+        }
+    }
+
+    private generateTrapezoidVertices(x: number, y: number): void {
+        const height = this.r * Math.sqrt(3) / 2
+        const topWidth = this.r * 0.6
+        const bottomWidth = this.r
+        const vertices = [
+            new Vec2(-topWidth / 2, -height / 2),
+            new Vec2(topWidth / 2, -height / 2),
+            new Vec2(bottomWidth / 2, height / 2),
+            new Vec2(-bottomWidth / 2, height / 2)
+        ]
+
+        for (let v of vertices) {
+            new Point(this, x + v.x, y + v.y)
+        }
+    }
+
+    private generateRhombusVertices(x: number, y: number): void {
+        const halfDiag1 = this.r * 0.8
+        const halfDiag2 = this.r * 0.6
+        const vertices = [
+            new Vec2(0, -halfDiag2),
+            new Vec2(halfDiag1, 0),
+            new Vec2(0, halfDiag2),
+            new Vec2(-halfDiag1, 0)
+        ]
+
+        for (let v of vertices) {
+            new Point(this, x + v.x, y + v.y)
+        }
+    }
+
+    private generateHexagonVertices(x: number, y: number): void {
+        const vertices: Vec2[] = []
+        for (let i = 0; i < 6; ++i) {
+            const angle = (i * Math.PI) / 3
+            const vx = this.r * Math.cos(angle)
+            const vy = this.r * Math.sin(angle)
+            vertices.push(new Vec2(vx, vy))
         }
 
-        if (append) {
-            this.boundingBox()
+        for (let v of vertices) {
+            new Point(this, x + v.x, y + v.y)
+        }
+    }
 
-            bodies.push(this)
+    private generateConstraints(): void {
+        const nPoints = this.vertices.length
+
+        // Generate boundary constraints (edges)
+        for (let i = 0; i < nPoints; ++i) {
+            const j = (i + 1) % nPoints
+            new Constraint(this, this.vertices[i], this.vertices[j], 0.005, true)
+        }
+
+        // Generate internal constraints for structural stability
+        if (nPoints > 3) {
+            // Add diagonal constraints for quadrilaterals
+            if (nPoints === 4) {
+                new Constraint(this, this.vertices[0], this.vertices[2], 0.005)
+                new Constraint(this, this.vertices[1], this.vertices[3], 0.005)
+            }
+            // Add internal constraints for hexagon
+            else if (nPoints === 6) {
+                for (let i = 0; i < 6; ++i) {
+                    const j = (i + 2) % 6
+                    new Constraint(this, this.vertices[i], this.vertices[j], 0.005)
+                }
+            }
         }
     }
 
