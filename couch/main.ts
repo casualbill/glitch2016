@@ -106,6 +106,9 @@ function mainloop() {
 
             count[b.n] -= 2
 
+            // 增加得分
+            addScore(b.n << 1)
+
             aa.play('bip')
 
             addPieces = true
@@ -146,6 +149,9 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 显示游戏状态
+    showGameState(context)
 
     if (draggingPoint) {
         context.beginPath()
@@ -208,4 +214,56 @@ function init() {
 
     new Piece(0.35 * cwidth, y)
     new Piece(0.65 * cwidth, y)
+}
+
+// 显示游戏状态
+function showGameState(context: CanvasRenderingContext2D) {
+    const gameState = getGameState()
+    if (!gameState.mode) return
+
+    context.save()
+    context.fillStyle = 'rgba(0, 0, 0, 0.5)'
+    context.fillRect(0, 0, cwidth, 100)
+    context.fillStyle = '#ffffff'
+    context.font = '36px "Segoe UI", "Helvetica Neue", sans-serif'
+    context.textAlign = 'left'
+    context.textBaseline = 'middle'
+
+    // 显示游戏模式
+    let modeText = ''
+    const mode = gameState.mode as GameMode;
+    switch (mode) {
+        case GameMode.Score:
+            modeText = '计分赛';
+            break;
+        case GameMode.Endless:
+            modeText = '无尽模式';
+            break;
+        case GameMode.Time:
+            modeText = '时间赛';
+            break;
+        default:
+            modeText = '';
+            break;
+    }
+    context.fillText(modeText, 20, 50)
+
+    // 显示剩余时间
+    if (gameState.remainingTime >= 0) {
+        const minutes = Math.floor(gameState.remainingTime / 60)
+        const seconds = gameState.remainingTime % 60
+        const secondsText = seconds < 10 ? `0${seconds}` : seconds.toString()
+        const timeText = `时间: ${minutes}:${secondsText}`
+        context.fillText(timeText, 300, 50)
+    }
+
+    // 显示得分
+    context.fillText(`得分: ${gameState.score}`, 550, 50)
+
+    // 显示合并次数
+    if (gameState.mode === 2) {
+        context.fillText(`合并: ${gameState.mergeCount}`, 800, 50)
+    }
+
+    context.restore()
 }
