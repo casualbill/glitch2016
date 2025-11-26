@@ -1,11 +1,24 @@
 /// <reference path="couch.d.ts" />
 
-const kGravity = 0.6
+// Physics parameters
+let kGravity = 0.6
 const kAttractiveForce = 0.1
 const kNumIterations = 40
-const kFriction = 0.9
-const kFrictionGround = 0.6
-const kForceDrag = 0.24
+let kFriction = 0.9
+let kFrictionGround = 0.6
+let kForceDrag = 0.24
+let kBaseMass = 1
+let kStiffness = 0.005
+
+// Default values for reset
+const defaultParams = {
+    gravity: 0.6,
+    mass: 1,
+    friction: 0.9,
+    frictionGround: 0.6,
+    drag: 0.24,
+    stiffness: 0.005
+}
 
 let bodies = [] as Body[]
 let vertices = [] as Point[]
