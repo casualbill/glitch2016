@@ -17,6 +17,7 @@ class Piece extends Body {
     n: number
     r: number
     font: string
+    originalRadius?: number
 
     constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
         super(1 + 0.2 * Math.log10(n))

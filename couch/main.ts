@@ -1,8 +1,9 @@
 /// <reference path="couch.d.ts" />
+/// <reference path="Prop.ts" />
 
-const kGravity = 0.6
+let kGravity = 0.6
 const kAttractiveForce = 0.1
-const kNumIterations = 40
+let kNumIterations = 40
 const kFriction = 0.9
 const kFrictionGround = 0.6
 const kForceDrag = 0.24
@@ -22,6 +23,10 @@ const count: { [n: number]: number } = {}
 
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
+
+    // 更新和绘制道具
+    propManager.update();
+    propManager.paint(context);
 
     for (let p of vertices) {
         p.integrate()
@@ -118,6 +123,8 @@ function mainloop() {
 
     if (addPieces) {
         addPiecesRateLimit()
+        // 数字球生成后尝试生成道具
+        propManager.spawnRandomProp();
     }
 
     if (draggingPoint) {
@@ -146,6 +153,9 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制玩家持有的道具
+    propManager.paintPlayerProps(context);
 
     if (draggingPoint) {
         context.beginPath()
