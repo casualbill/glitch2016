@@ -24,6 +24,15 @@ context.lineWidth = 2
 context.textAlign = 'center'
 context.textBaseline = 'middle'
 
+function drawSplitScreen() {
+    context.beginPath()
+    context.moveTo(cwidth / 2, 0)
+    context.lineTo(cwidth / 2, cheight)
+    context.strokeStyle = '#FFFFFF'
+    context.lineWidth = 4
+    context.stroke()
+}
+
 function setSize(x: HTMLElement, property: string, value: number) {
     x.style[<any>property] = `${value}px`
 }

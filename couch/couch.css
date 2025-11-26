@@ -65,7 +65,7 @@ p {
     text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
 }
 
-#start, #reset {
+#start, #reset, #multiplayer, #mode-timed, #mode-infinite, #duration-1, #duration-3, #duration-5, #back-to-home, #back-to-multiplayer {
     -webkit-animation: blink .7s steps(2, start) infinite;
     animation: blink .7s steps(2, start) infinite;
     background: #E1FF5F;
@@ -73,15 +73,35 @@ p {
     color: #202020;
     cursor: pointer;
     display: inline-block;
-    font-size: 48px;
+    font-size: 32px;
     font-weight: bold;
     outline: 4px none;
     outline-offset: 4px;
-    padding: 40px 120px;
+    padding: 20px 60px;
+    margin: 10px 0;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, #multiplayer:hover, #mode-timed:hover, #mode-infinite:hover, #duration-1:hover, #duration-3:hover, #duration-5:hover, #back-to-home:hover, #back-to-multiplayer:hover {
     background: #fff;
+}
+
+#multiplayer-select, #timed-select {
+    background: rgba(0,0,0,0.5);
+    box-sizing: border-box;
+    color: #fff;
+    cursor: default;
+    font: 300 64px/96px 'Segoe UI', 'Helvetica Neue', sans-serif;
+    height: 1080px;
+    padding: 0 100px;
+    transform-origin: 0 0;
+    width: 1920px;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+#multiplayer-select > *, #timed-select > * {
+    margin: 40px 0;
 }
 
 @-webkit-keyframes blink {

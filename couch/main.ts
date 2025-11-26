@@ -23,6 +23,11 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // Draw split screen for multiplayer mode
+    if (gameMode === 'multiplayer') {
+        drawSplitScreen()
+    }
+
     for (let p of vertices) {
         p.integrate()
     }
@@ -153,6 +158,14 @@ function mainloop() {
         context.lineTo(pointer.x, pointer.y)
         context.strokeStyle = '#FFD600'
         context.stroke()
+    }
+
+    // Draw scores for multiplayer mode
+    if (gameMode === 'multiplayer') {
+        context.fillStyle = '#FFFFFF'
+        context.font = '48px Arial'
+        context.fillText(`Player 1: ${player1Score}`, cwidth / 4, 50)
+        context.fillText(`Player 2: ${player2Score}`, 3 * cwidth / 4, 50)
     }
 
     requestAnimationFrame(mainloop)
