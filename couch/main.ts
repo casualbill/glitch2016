@@ -1,11 +1,20 @@
 /// <reference path="couch.d.ts" />
 
-const kGravity = 0.6
-const kAttractiveForce = 0.1
-const kNumIterations = 40
-const kFriction = 0.9
-const kFrictionGround = 0.6
-const kForceDrag = 0.24
+// 物理参数配置
+var physicsConfig = {
+    gravity: 0.6,
+    attractiveForce: 0.1,
+    numIterations: 40,
+    friction: 0.9,
+    frictionGround: 0.6,
+    forceDrag: 0.24,
+    pieceMass: 1.0,
+    elasticity: 0.5,
+    stiffness: 0.005
+};
+
+// 默认物理参数
+var defaultPhysicsConfig = JSON.parse(JSON.stringify(physicsConfig));
 
 let bodies = [] as Body[]
 let vertices = [] as Point[]
@@ -83,13 +92,13 @@ function mainloop() {
 
         if (minDistance > 2 * b.r) {
             for (let p of b.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+                p.x += (x - p.x) * physicsConfig.attractiveForce
+                p.y += (y - p.y) * physicsConfig.attractiveForce
             }
 
             for (let p of other.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+                p.x += (x - p.x) * physicsConfig.attractiveForce
+                p.y += (y - p.y) * physicsConfig.attractiveForce
             }
         }
         else {
@@ -121,11 +130,11 @@ function mainloop() {
     }
 
     if (draggingPoint) {
-        draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
-        draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * kForceDrag
+        draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * physicsConfig.forceDrag
+        draggingPoint.position.y += (pointer.y - draggingPoint.position.y) * physicsConfig.forceDrag
     }
 
-    for (let n = 0; n < kNumIterations; ++n) {
+    for (let n = 0; n < physicsConfig.numIterations; ++n) {
         for (let c of constraints) {
             c.solve()
         }
@@ -201,8 +210,8 @@ function init() {
     armrest0 = new Cushion(220, 420, 60, 120)
     armrest1 = new Cushion(680, 420, 60, 120)
 
-    new Constraint(couch, couch.handle0, armrest0.handle0, 0.1)
-    new Constraint(couch, couch.handle1, armrest1.handle1, 0.1)
+    new Constraint(couch, couch.handle0, armrest0.handle0)
+    new Constraint(couch, couch.handle1, armrest1.handle1)
 
     const y = cheight * 0.5
 

@@ -10,14 +10,14 @@ class Constraint {
     stiffness: number
     isBoundary: boolean
 
-    constructor(parent: Body, v0: Point, v1: Point, stiffness: number, isBoundary: boolean = false) {
+    constructor(parent: Body, v0: Point, v1: Point, isBoundary: boolean = false) {
         this.parent = parent
         this.v0 = v0
         this.v1 = v1
         this.p0 = v0.position
         this.p1 = v1.position
         this.length = this.p0.distance(this.p1)
-        this.stiffness = stiffness
+        this.stiffness = physicsConfig.stiffness
         this.isBoundary = isBoundary
 
         parent.constraints.push(this)

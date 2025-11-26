@@ -101,13 +101,13 @@ const [sat, resolve] = (function () {
         register1.set(-satAxis.y, satAxis.x)
         register0.setMultiplyScalar(register1, register0.dot(register1))
 
-        o0.x -= register0.x * kFriction * k0
-        o0.y -= register0.y * kFriction * k0
-        o1.x -= register0.x * kFriction * k1
-        o1.y -= register0.y * kFriction * k1
+        o0.x -= register0.x * physicsConfig.friction * k0
+        o0.y -= register0.y * physicsConfig.friction * k0
+        o1.x -= register0.x * physicsConfig.friction * k1
+        o1.y -= register0.y * physicsConfig.friction * k1
 
-        po.x += register0.x * kFriction * m1
-        po.y += register0.y * kFriction * m1
+        po.x += register0.x * physicsConfig.friction * m1
+        po.y += register0.y * physicsConfig.friction * m1
         //}
     }
 

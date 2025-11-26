@@ -80,7 +80,7 @@ p {
     padding: 40px 120px;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, #physicsButton:hover, #resetPhysics:hover, #closePhysics:hover {
     background: #fff;
 }
 
@@ -94,6 +94,78 @@ p {
     to {
         outline: 4px solid #E1FF5F;
     }
+}
+
+#physicsButton {
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 48px;
+    font-weight: bold;
+    outline: 4px none;
+    outline-offset: 4px;
+    padding: 40px 120px;
+    margin-top: 20px;
+}
+
+#physicsMenu {
+    position: absolute;
+    top: 200px;
+    left: 500px;
+    background: rgba(0,0,0,0.8);
+    padding: 40px;
+    border-radius: 10px;
+    width: 800px;
+}
+
+#physicsMenu h2 {
+    font: 300 64px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    margin-top: 0;
+    margin-bottom: 40px;
+    text-shadow: 2px 0 0 #f00, -2px 0 0 #0ff;
+}
+
+.param-group {
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.param-group label {
+    font-size: 36px;
+    width: 200px;
+}
+
+.param-group input[type=range] {
+    flex: 1;
+    margin: 0 20px;
+    height: 20px;
+}
+
+.param-group input[type=number] {
+    width: 120px;
+    font-size: 36px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+#resetPhysics, #closePhysics {
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 36px;
+    font-weight: bold;
+    outline: 4px none;
+    outline-offset: 4px;
+    padding: 30px 80px;
+    margin-top: 40px;
+    margin-right: 20px;
 }
 
 #menu {
