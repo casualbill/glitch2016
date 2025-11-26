@@ -5,6 +5,8 @@ const startScreen = <HTMLElement>document.getElementById('home')
 const startButton = <HTMLElement>document.getElementById('start')
 const endScreen = <HTMLElement>document.getElementById('end')
 const resetButton = <HTMLElement>document.getElementById('reset')
+const shapeSelect = <HTMLSelectElement>document.getElementById('shape-select')
+let selectedShape: string = 'circle'
 
 startScreen.addEventListener('mousedown', cancel)
 startScreen.addEventListener('touchstart', cancel)
@@ -20,13 +22,14 @@ resetButton.addEventListener('touchstart', reset)
 
 function cancel(event: Event) {
     const target = <HTMLElement>event.target
-    if (target.tagName != 'INPUT' && target.tagName != 'LABEL') {
+    if (target.tagName != 'INPUT' && target.tagName != 'LABEL' && target.tagName != 'SELECT' && target.tagName != 'OPTION') {
         event.preventDefault()
         event.stopPropagation()
     }
 }
 
 function start() {
+    selectedShape = shapeSelect.value
     container.removeChild(startScreen)
 
     aa.play('new')
@@ -44,6 +47,8 @@ function gameover() {
 
 function reset() {
     endScreen.style.display = 'none'
+    startScreen.style.display = 'block'
+    container.appendChild(startScreen)
 
     aa.play('new')
 
