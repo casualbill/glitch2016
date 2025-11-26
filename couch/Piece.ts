@@ -10,7 +10,7 @@ let FILL_COLOR: { [n: number]: string } = {}
 })
 
 function numberOfPoints(r: number) {
-    return Math.min((0 | 0.04 * Math.PI * r) << 1, 16)
+    return 12
 }
 
 class Piece extends Body {
