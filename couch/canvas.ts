@@ -49,6 +49,12 @@ function handleResize() {
 
     startScreen.style[<any>transformProperty] = scale3d
     endScreen.style[<any>transformProperty] = scale3d
+
+    // 对游戏模式选择界面的元素应用缩放变换
+    const gameModesScreen = <HTMLElement>document.getElementById('game-modes')
+    const modeInfoScreen = <HTMLElement>document.getElementById('mode-info')
+    if (gameModesScreen) gameModesScreen.style[<any>transformProperty] = scale3d
+    if (modeInfoScreen) modeInfoScreen.style[<any>transformProperty] = scale3d
 }
 
 //handleResize()

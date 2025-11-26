@@ -23,7 +23,25 @@
                     ⭐️ Get to 2048 to win the game<br>
                     ⭐️ REVEL IN GLORY <small>(optional but recommended)</small>
                 </p>
-                <div id=start>NEW GAME</div>
+                <div id=game-modes>
+                    <div class=mode-option id=mode-score>计分赛</div>
+                    <div class=mode-option id=mode-endless>无尽模式</div>
+                    <div class=mode-option id=mode-time>时间赛</div>
+                </div>
+                <div id=mode-info style=display:none>
+                    <h2 id=mode-title></h2>
+                    <p id=mode-description></p>
+                    <div id=time-options style=display:none>
+                        <div class=time-option id=time-1>1分钟</div>
+                        <div class=time-option id=time-3>3分钟</div>
+                        <div class=time-option id=time-5>5分钟</div>
+                        <div class=time-option id=time-10>10分钟</div>
+                    </div>
+                    <div id=mode-actions>
+                        <div id=back-to-modes>返回</div>
+                        <div id=start-game style=display:none>开始游戏</div>
+                    </div>
+                </div>
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>

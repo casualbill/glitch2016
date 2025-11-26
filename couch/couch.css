@@ -41,10 +41,10 @@ html, body {
     color: #fff;
     cursor: default;
     font: 300 64px/96px 'Segoe UI', 'Helvetica Neue', sans-serif;
-    height: 1080px;
+    height: 100%;
     padding: 0 100px;
     transform-origin: 0 0;
-    width: 1920px;
+    width: 100%;
 }
 
 #load + #home {
@@ -65,9 +65,7 @@ p {
     text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
 }
 
-#start, #reset {
-    -webkit-animation: blink .7s steps(2, start) infinite;
-    animation: blink .7s steps(2, start) infinite;
+#start, #reset, .mode-option, #back-to-modes, #start-game, .time-option {
     background: #E1FF5F;
     border-radius: 2px;
     color: #202020;
@@ -78,10 +76,59 @@ p {
     outline: 4px none;
     outline-offset: 4px;
     padding: 40px 120px;
+    margin: 20px;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, .mode-option:hover, #back-to-modes:hover, #start-game:hover, .time-option:hover {
     background: #fff;
+}
+
+#start, #reset {
+    -webkit-animation: blink .7s steps(2, start) infinite;
+    animation: blink .7s steps(2, start) infinite;
+}
+
+#game-modes {
+    margin: 40px 0;
+}
+
+.mode-option {
+    font-size: 40px;
+    padding: 30px 80px;
+}
+
+#mode-info {
+    margin: 40px 0;
+}
+
+#mode-title {
+    font-size: 64px;
+    margin-top: 0;
+}
+
+#mode-description {
+    font-size: 36px;
+    line-height: 1.5;
+}
+
+#time-options {
+    margin: 40px 0;
+}
+
+.time-option {
+    font-size: 36px;
+    padding: 20px 60px;
+    margin: 10px;
+}
+
+#mode-actions {
+    margin: 40px 0;
+}
+
+#back-to-modes, #start-game {
+    font-size: 36px;
+    padding: 20px 60px;
+    margin: 10px;
 }
 
 @-webkit-keyframes blink {
