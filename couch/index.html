@@ -30,6 +30,12 @@
                     <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
                 </div>
             </div>
+            <div id=recording-indicator style="display: none;">
+                <div id=recording-dot></div>
+                <div id=recording-time>00:00:00</div>
+            </div>
+            <div id=screenshot-btn class="control-btn">截图</div>
+            <div id=record-btn class="control-btn">录像</div>
             <div id=end style=display:none>
                 <h1>You win</h1>
                 <p>
@@ -62,5 +68,6 @@
         <script src=pointer.js></script>
         <script src=polyfill.js></script>
         <script src=run.js></script>
+        <script src=recording.js></script>
     </body>
 </html>
