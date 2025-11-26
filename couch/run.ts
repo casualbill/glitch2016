@@ -59,6 +59,12 @@ function initMainMenu() {
         paintBackground()
     })
 
+    // 添加动物干扰开关
+    const animalToggle = <HTMLInputElement>document.getElementById('a')
+    animalToggle.addEventListener('change', event => {
+        animalManager.toggleEnabled(animalToggle.checked)
+    })
+
     container.removeChild(loadingScreen)
     if (music) music.play()
 }

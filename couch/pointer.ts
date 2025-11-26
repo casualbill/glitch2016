@@ -40,6 +40,8 @@ addEventListener('mouseup', event => {
 
     pointer.dragging = false
     draggingPoint = null
+    // 玩家移动了方块，触发动物生成检查
+    animalManager.onMove()
 })
 
 document.addEventListener('touchstart', event => {
@@ -61,6 +63,8 @@ document.addEventListener('touchmove', event => {
 document.addEventListener('touchend', event => {
     pointer.dragging = false
     draggingPoint = null
+    // 玩家移动了方块，触发动物生成检查
+    animalManager.onMove()
 })
 
 document.addEventListener('touchcancel', event => {

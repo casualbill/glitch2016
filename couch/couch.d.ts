@@ -3,6 +3,7 @@
 /// <reference path="Constraint.ts" />
 /// <reference path="Cushion.ts" />
 /// <reference path="Piece.ts" />
+/// <reference path="Animal.ts" />
 /// <reference path="Point.ts" />
 /// <reference path="StaticPoint.ts" />
 /// <reference path="Vec2.ts" />

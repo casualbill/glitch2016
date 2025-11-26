@@ -23,6 +23,9 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新动物
+    animalManager.update(16); // 假设每帧16ms
+
     for (let p of vertices) {
         p.integrate()
     }
