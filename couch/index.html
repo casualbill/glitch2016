@@ -24,6 +24,7 @@
                     ⭐️ REVEL IN GLORY <small>(optional but recommended)</small>
                 </p>
                 <div id=start>NEW GAME</div>
+                <div id=multiplayer>LOCAL MULTIPLAYER</div>
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
@@ -38,6 +39,31 @@
                     Written for js13kGames–2016
                 </p>
                 <div id=reset>PLAY AGAIN</div>
+            </div>
+            <div id=multiplayer-screen style=display:none>
+                <h1>Local Multiplayer</h1>
+                <p>
+                    <b>Select Number of Players:</b><br>
+                    <div id=player-count>
+                        <div class=player-option active data-count=2>2 Players</div>
+                    </div>
+                </p>
+                <p>
+                    <b>Select Game Mode:</b><br>
+                    <div id=game-mode>
+                        <div class=mode-option active data-mode=timed>Timed Mode</div>
+                        <div class=mode-option data-mode=infinite>Infinite Mode</div>
+                    </div>
+                </p>
+                <p id=timed-options style=display:block>
+                    <b>Select Time Limit:</b><br>
+                    <div id=time-limit>
+                        <div class=time-option active data-time=60>1 Minute</div>
+                        <div class=time-option data-time=180>3 Minutes</div>
+                        <div class=time-option data-time=300>5 Minutes</div>
+                    </div>
+                </p>
+                <div id=start-multiplayer>START GAME</div>
             </div>
         </div>
 

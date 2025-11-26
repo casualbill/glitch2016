@@ -65,7 +65,7 @@ p {
     text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
 }
 
-#start, #reset {
+#start, #reset, #multiplayer {
     -webkit-animation: blink .7s steps(2, start) infinite;
     animation: blink .7s steps(2, start) infinite;
     background: #E1FF5F;
@@ -78,9 +78,10 @@ p {
     outline: 4px none;
     outline-offset: 4px;
     padding: 40px 120px;
+    margin-right: 20px;
 }
 
-#start:hover, #reset:hover {
+#start:hover, #reset:hover, #multiplayer:hover {
     background: #fff;
 }
 
@@ -163,4 +164,41 @@ body.mobile #menu > * {
 
 #q + label {
     display: inline !important;
+}
+
+.player-option, .mode-option, .time-option {
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 36px;
+    font-weight: bold;
+    margin: 10px;
+    padding: 20px 60px;
+}
+
+.player-option.active, .mode-option.active, .time-option.active {
+    background: #fff;
+    outline: 4px solid #E1FF5F;
+}
+
+#start-multiplayer {
+    -webkit-animation: blink .7s steps(2, start) infinite;
+    animation: blink .7s steps(2, start) infinite;
+    background: #E1FF5F;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 48px;
+    font-weight: bold;
+    outline: 4px none;
+    outline-offset: 4px;
+    padding: 40px 120px;
+    margin-top: 40px;
+}
+
+#start-multiplayer:hover {
+    background: #fff;
 }

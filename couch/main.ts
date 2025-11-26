@@ -17,6 +17,12 @@ const register0 = new Vec2
 const register1 = new Vec2
 
 const count: { [n: number]: number } = {}
+let gameOver = false
+let isMultiplayer = false
+let currentPlayer = 1
+let playerScores: number[] = []
+let multiplayerGameMode: string = 'infinite'
+let multiplayerTimeLimit: number = 5
 
 //const numberOfCushions = 3
 
@@ -102,7 +108,8 @@ function mainloop() {
             }
 
             bodies.splice(index, 1)
-            bodies[i] = new Piece(x, y, b.n << 1, false)
+            const mergedValue = b.n << 1
+            bodies[i] = new Piece(x, y, mergedValue, false)
 
             count[b.n] -= 2
 
@@ -110,8 +117,23 @@ function mainloop() {
 
             addPieces = true
 
-            if (b.n == 1024) {
-                gameover()
+            // Update score for current player in multiplayer mode
+            if (isMultiplayer) {
+                playerScores[currentPlayer - 1] += mergedValue
+                console.log(`Player ${currentPlayer} score: ${playerScores[currentPlayer - 1]}`)
+                
+                // Switch to next player
+                currentPlayer = currentPlayer % playerScores.length + 1
+                console.log(`Current player: ${currentPlayer}`)
+            }
+
+            if (mergedValue == 1024) {
+                gameOver = true
+                if (isMultiplayer) {
+                    endMultiplayerGame()
+                } else {
+                    gameover()
+                }
             }
         }
     }
@@ -145,6 +167,24 @@ function mainloop() {
 
     for (let b of bodies) {
         b.paint(context)
+    }
+
+    // Draw multiplayer information
+    if (isMultiplayer) {
+        context.save()
+        context.fillStyle = '#fff'
+        context.font = '24px Arial'
+        context.textAlign = 'left'
+        
+        // Draw current player
+        context.fillText(`Current Player: ${currentPlayer}`, 20, 40)
+        
+        // Draw player scores
+        for (let i = 0; i < playerScores.length; i++) {
+            context.fillText(`Player ${i + 1} Score: ${playerScores[i]}`, 20, 80 + i * 40)
+        }
+        
+        context.restore()
     }
 
     if (draggingPoint) {
@@ -208,4 +248,72 @@ function init() {
 
     new Piece(0.35 * cwidth, y)
     new Piece(0.65 * cwidth, y)
+}
+
+function initMultiplayerGame(playerCount: number, gameMode: string, timeLimit: number) {
+    for (let n = 2; n <= 2048; n *= 2) {
+        count[n] = 0
+    }
+
+    gameOver = false
+    isMultiplayer = true
+    currentPlayer = 1
+    playerScores = new Array(playerCount)
+    for (let i = 0; i < playerCount; i++) {
+        playerScores[i] = 0
+    }
+    multiplayerGameMode = gameMode
+    multiplayerTimeLimit = timeLimit
+
+    // Remove all existing objects
+    bodies.length = 0
+    vertices.length = 0
+    constraints.length = 0
+
+    couch = new Cushion(280, 480, 400, 60)
+    armrest0 = new Cushion(220, 420, 60, 120)
+    armrest1 = new Cushion(680, 420, 60, 120)
+
+    new Constraint(couch, couch.handle0, armrest0.handle0, 0.1)
+    new Constraint(couch, couch.handle1, armrest1.handle1, 0.1)
+
+    const y = cheight * 0.5
+
+    new Piece(0.35 * cwidth, y)
+    new Piece(0.65 * cwidth, y)
+
+    // Start timer if in timed mode
+    if (gameMode === 'timed') {
+        startMultiplayerTimer(timeLimit)
+    }
+}
+
+function startMultiplayerTimer(minutes: number) {
+    const totalSeconds = minutes * 60
+    let remainingSeconds = totalSeconds
+
+    const timerInterval = setInterval(() => {
+        remainingSeconds--
+
+        // Update timer display
+        const minutesDisplay = Math.floor(remainingSeconds / 60)
+        const secondsDisplay = remainingSeconds % 60
+        const secondsStr = secondsDisplay < 10 ? '0' + secondsDisplay : secondsDisplay.toString()
+        console.log(`Time remaining: ${minutesDisplay}:${secondsStr}`)
+
+        if (remainingSeconds <= 0) {
+            clearInterval(timerInterval)
+            endMultiplayerGame()
+        }
+    }, 1000)
+}
+
+function endMultiplayerGame() {
+    gameOver = true
+    // Determine winner
+    const maxScore = Math.max(...playerScores)
+    const winners = playerScores.map((score, index) => index + 1).filter(index => playerScores[index - 1] === maxScore)
+
+    console.log(`Game over! Winner(s): Player ${winners.join(', ')} with score ${maxScore}`)
+    // TODO: Show end screen with winner information
 }
