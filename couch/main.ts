@@ -30,88 +30,87 @@ function mainloop() {
     let addPieces = false
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length; ++i) {
-        const b = bodies[i] as Piece
-        //if (!(b instanceof Piece)) continue
+        const b = bodies[i]
+        if (b instanceof Piece) {
+            if (b.center.y >= cheight + b.r) {
+                constraints = constraints.filter(c => c.parent != b)
+                vertices = vertices.filter(p => p.parent != b)
 
-        if (b.center.y >= cheight + b.r) {
-            constraints = constraints.filter(c => c.parent != b)
-            vertices = vertices.filter(p => p.parent != b)
+                if (draggingPoint && draggingPoint.parent == b) {
+                    draggingPoint = null
+                    pointer.dragging = false
+                }
 
-            if (draggingPoint && draggingPoint.parent == b) {
-                draggingPoint = null
-                pointer.dragging = false
+                bodies.splice(i, 1)
+
+                --count[b.n]
+
+                aa.play('die')
+
+                addPieces = true
+
+                --i
             }
-
-            bodies.splice(i, 1)
-
-            --count[b.n]
-
-            aa.play('die')
-
-            addPieces = true
-
-            --i
         }
     }
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length - 1; ++i) {
-        const b = bodies[i] as Piece
-        //if (!(b instanceof Piece)) continue
+        const b = bodies[i]
+        if (b instanceof Piece) {
+            const attractDistance = 2.5 * b.r
+            let minDistance = 99999
+            let other: Piece | null = null
+            let index = 0
 
-        const attractDistance = 2.5 * b.r
-        let minDistance = 99999
-        let other: Piece | null = null
-        let index = 0
-
-        for (let j = i + 1; j < bodies.length; ++j) {
-            const bb = bodies[j] as Piece
-            //if (!(bb instanceof Piece)) continue
-            if (b.n != bb.n) continue
-
-            const distance = b.center.distance(bb.center)
-            if (distance < attractDistance && distance < minDistance) {
-                minDistance = distance
-                other = bb
-                index = j
-            }
-        }
-
-        if (!other) continue
-
-        const x = 0.5 * (b.center.x + other.center.x)
-        const y = 0.5 * (b.center.y + other.center.y)
-
-        if (minDistance > 2 * b.r) {
-            for (let p of b.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+            for (let j = i + 1; j < bodies.length; ++j) {
+                const bb = bodies[j]
+                if (bb instanceof Piece && b.n == bb.n) {
+                    const distance = b.center.distance(bb.center)
+                    if (distance < attractDistance && distance < minDistance) {
+                        minDistance = distance
+                        other = bb
+                        index = j
+                    }
+                }
             }
 
-            for (let p of other.positions) {
-                p.x += (x - p.x) * kAttractiveForce
-                p.y += (y - p.y) * kAttractiveForce
+            if (!other) continue
+
+            const x = 0.5 * (b.center.x + other.center.x)
+            const y = 0.5 * (b.center.y + other.center.y)
+
+            if (minDistance > 2 * b.r) {
+                for (let p of b.positions) {
+                    p.x += (x - p.x) * kAttractiveForce
+                    p.y += (y - p.y) * kAttractiveForce
+                }
+
+                for (let p of other.positions) {
+                    p.x += (x - p.x) * kAttractiveForce
+                    p.y += (y - p.y) * kAttractiveForce
+                }
             }
-        }
-        else {
-            constraints = constraints.filter(c => c.parent != b && c.parent != other)
-            vertices = vertices.filter(p => p.parent != b && p.parent != other)
+            else {
+                constraints = constraints.filter(c => c.parent != b && c.parent != other)
+                vertices = vertices.filter(p => p.parent != b && p.parent != other)
 
-            if (draggingPoint && (draggingPoint.parent == b || draggingPoint.parent == other)) {
-                draggingPoint = null
-                pointer.dragging = false
-            }
+                if (draggingPoint && (draggingPoint.parent == b || draggingPoint.parent == other)) {
+                    draggingPoint = null
+                    pointer.dragging = false
+                }
 
-            bodies.splice(index, 1)
-            bodies[i] = new Piece(x, y, b.n << 1, false)
+                bodies.splice(index, 1)
+                bodies[i] = new Piece(x, y, b.n << 1, false)
 
-            count[b.n] -= 2
+                count[b.n] -= 2
 
-            aa.play('bip')
+                aa.play('bip')
 
-            addPieces = true
+                addPieces = true
 
-            if (b.n == 1024) {
-                gameover()
+                if (b.n == 1024) {
+                    gameover()
+                }
             }
         }
     }
