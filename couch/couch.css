@@ -104,6 +104,26 @@ p {
     width: 550px;
 }
 
+#shape-selector {
+    margin: 40px 0;
+    font-size: 32px;
+}
+
+#shape-selector h3 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+#shape-selector input[type=radio] {
+    margin: 0 10px;
+    height: 32px;
+    width: 32px;
+}
+
+#shape-selector label {
+    cursor: pointer;
+}
+
 .opt, .opt::after, .opt::before {
     box-sizing: border-box;
 }
