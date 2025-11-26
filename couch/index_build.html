@@ -27,7 +27,43 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label><br>
+                    <button id=physics-settings>Physics Settings</button>
+                </div>
+                <div id=physics-menu style=display:none>
+                    <h2>Physics Settings</h2>
+                    <div class=setting>
+                        <label for=gravity> Gravity: </label>
+                        <input type=range id=gravity min=0 max=2 step=0.1 value=0.6>
+                        <input type=number id=gravity-value min=0 max=2 step=0.1 value=0.6>
+                    </div>
+                    <div class=setting>
+                        <label for=mass> Base Mass: </label>
+                        <input type=range id=mass min=0.1 max=5 step=0.1 value=1>
+                        <input type=number id=mass-value min=0.1 max=5 step=0.1 value=1>
+                    </div>
+                    <div class=setting>
+                        <label for=friction> Friction: </label>
+                        <input type=range id=friction min=0.5 max=1 step=0.01 value=0.9>
+                        <input type=number id=friction-value min=0.5 max=1 step=0.01 value=0.9>
+                    </div>
+                    <div class=setting>
+                        <label for=friction-ground> Ground Friction: </label>
+                        <input type=range id=friction-ground min=0.1 max=1 step=0.01 value=0.6>
+                        <input type=number id=friction-ground-value min=0.1 max=1 step=0.01 value=0.6>
+                    </div>
+                    <div class=setting>
+                        <label for=drag> Drag: </label>
+                        <input type=range id=drag min=0.1 max=0.5 step=0.01 value=0.24>
+                        <input type=number id=drag-value min=0.1 max=0.5 step=0.01 value=0.24>
+                    </div>
+                    <div class=setting>
+                        <label for=stiffness> Stiffness: </label>
+                        <input type=range id=stiffness min=0.001 max=0.02 step=0.001 value=0.005>
+                        <input type=number id=stiffness-value min=0.001 max=0.02 step=0.001 value=0.005>
+                    </div>
+                    <button id=reset-physics>Reset to Default</button>
+                    <button id=close-physics>Close</button>
                 </div>
             </div>
             <div id=end style=display:none>

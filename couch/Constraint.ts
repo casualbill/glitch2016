@@ -17,7 +17,7 @@ class Constraint {
         this.p0 = v0.position
         this.p1 = v1.position
         this.length = this.p0.distance(this.p1)
-        this.stiffness = stiffness
+        this.stiffness = stiffness || kStiffness
         this.isBoundary = isBoundary
 
         parent.constraints.push(this)

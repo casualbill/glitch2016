@@ -164,3 +164,80 @@ body.mobile #menu > * {
 #q + label {
     display: inline !important;
 }
+
+#physics-settings {
+    background: #E1FF5F;
+    border: none;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 20px;
+    padding: 20px 60px;
+}
+
+#physics-settings:hover {
+    background: #fff;
+}
+
+#physics-menu {
+    background: rgba(0,0,0,0.8);
+    box-sizing: border-box;
+    color: #fff;
+    cursor: default;
+    font: 300 48px/72px 'Segoe UI', 'Helvetica Neue', sans-serif;
+    height: 1080px;
+    padding: 0 100px;
+    position: absolute;
+    transform-origin: 0 0;
+    width: 1920px;
+    z-index: 100;
+}
+
+#physics-menu h2 {
+    font: 300 72px/1 'Segoe UI', 'Helvetica Neue', sans-serif;
+    margin-top: 80px;
+    text-shadow: 2px 0 0 #f00, -2px 0 0 #0ff;
+}
+
+.setting {
+    margin: 40px 0;
+}
+
+.setting label {
+    display: inline-block;
+    width: 300px;
+    text-shadow: 1px 0 0 #f00, -1px 0 0 #0ff;
+}
+
+.setting input[type=range] {
+    width: 400px;
+    margin: 0 20px;
+}
+
+.setting input[type=number] {
+    width: 100px;
+    font-size: 48px;
+    padding: 10px;
+    border: none;
+    border-radius: 2px;
+    background: #fff;
+    color: #202020;
+}
+
+#reset-physics, #close-physics {
+    background: #E1FF5F;
+    border: none;
+    border-radius: 2px;
+    color: #202020;
+    cursor: pointer;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 20px 20px 0 0;
+    padding: 20px 60px;
+}
+
+#reset-physics:hover, #close-physics:hover {
+    background: #fff;
+}
