@@ -27,6 +27,25 @@ function cancel(event: Event) {
 }
 
 function start() {
+    // Get selected shape
+    const shapeSquare = <HTMLInputElement>document.getElementById('shape-square')
+    const shapeTriangle = <HTMLInputElement>document.getElementById('shape-triangle')
+    const shapeTrapezoid = <HTMLInputElement>document.getElementById('shape-trapezoid')
+    const shapeRhombus = <HTMLInputElement>document.getElementById('shape-rhombus')
+    const shapeHexagon = <HTMLInputElement>document.getElementById('shape-hexagon')
+
+    if (shapeTriangle.checked) {
+        selectedShape = Shape.Triangle
+    } else if (shapeTrapezoid.checked) {
+        selectedShape = Shape.Trapezoid
+    } else if (shapeRhombus.checked) {
+        selectedShape = Shape.Rhombus
+    } else if (shapeHexagon.checked) {
+        selectedShape = Shape.Hexagon
+    } else {
+        selectedShape = Shape.Square
+    }
+
     container.removeChild(startScreen)
 
     aa.play('new')
