@@ -52,19 +52,5 @@ abstract class Body {
 
     abstract paint(context: CanvasRenderingContext2D): void
 
-    drag() {
-        if (pointer.dragging && !draggingPoint &&
-            context.isPointInPath(pointer.x, pointer.y)) {
-
-            let minDistance = 99999
-
-            for (let p of this.vertices) {
-                const distance = p.position.distance(pointer)
-                if (distance < minDistance) {
-                    minDistance = distance
-                    draggingPoint = p
-                }
-            }
-        }
-    }
+    
 }
