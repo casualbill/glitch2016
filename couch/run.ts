@@ -27,6 +27,11 @@ function initMainMenu() {
     const musicToggle = <HTMLInputElement>document.getElementById('m')
     const soundToggle = <HTMLInputElement>document.getElementById('s')
     const qualityToggle = <HTMLInputElement>document.getElementById('q')
+    
+    // 添加掉落物体系统设置
+    const dropToggle = <HTMLInputElement>document.getElementById('drop')
+    const dropSlider = <HTMLInputElement>document.getElementById('dropSlider')
+    const dropValue = <HTMLElement>document.getElementById('dropValue')
 
     musicToggle.addEventListener('change', event => {
         if (!music) return
@@ -34,8 +39,7 @@ function initMainMenu() {
         if (musicToggle.checked) {
             music.currentTime = 0
             music.play()
-        }
-        else music.pause()
+        } else music.pause()
     })
 
     soundToggle.addEventListener('change', event => {
@@ -58,6 +62,30 @@ function initMainMenu() {
         Piece.prototype.paint = qualityToggle.checked ? _ppaint : _ppaintLow
         paintBackground()
     })
+    
+    // 掉落物体系统开关事件
+    if (dropToggle) {
+        dropToggle.addEventListener('change', event => {
+            const enabled = dropToggle.checked
+            dropObjectManager.setEnabled(enabled)
+            if (dropSlider) dropSlider.disabled = !enabled
+        })
+    }
+    
+    // 掉落频率滑块事件
+    if (dropSlider && dropValue) {
+        dropSlider.addEventListener('input', event => {
+            const value = parseFloat(dropSlider.value)
+            dropObjectManager.setDropProbability(value / 100)
+            dropValue.textContent = `${value}%`
+        })
+        
+        // 初始化滑块值
+        const initialValue = 5
+        dropSlider.value = initialValue.toString()
+        dropValue.textContent = `${initialValue}%`
+        dropObjectManager.setDropProbability(initialValue / 100)
+    }
 
     container.removeChild(loadingScreen)
     if (music) music.play()

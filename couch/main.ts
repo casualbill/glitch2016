@@ -23,6 +23,9 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新掉落物体
+    dropObjectManager.update();
+
     for (let p of vertices) {
         p.integrate()
     }
@@ -146,6 +149,9 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制掉落物体
+    dropObjectManager.paint(context);
 
     if (draggingPoint) {
         context.beginPath()
