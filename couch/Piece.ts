@@ -74,8 +74,6 @@ class Piece extends Body {
         context.fillText('' + this.n, 0, 0)
 
         context.restore()
-
-        this.drag()
     }
 
     paintLow(context: CanvasRenderingContext2D) {
@@ -101,7 +99,5 @@ class Piece extends Body {
         context.fillText('' + this.n, 0, 0)
 
         context.restore()
-
-        this.drag()
     }
 }
