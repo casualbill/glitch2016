@@ -27,7 +27,18 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=s> High Quality</label><br>
+                    <input type=checkbox class=opt id=mi checked><label for=mi> Mouse Interaction</label><br>
+                    <label for=ms>Mouse Sensitivity: <span id=sensitivity-value>100%</span></label><br>
+                    <input type=range class=opt id=ms min=50 max=200 value=100>
+                </div>
+            </div>
+            <div id=settings-panel style="position: absolute; top: 10px; right: 10px; background: rgba(255, 255, 255, 0.9); padding: 10px; border-radius: 5px; font-size: 14px;">
+                <h3>Settings</h3>
+                <div>
+                    <input type=checkbox id=mouse-interaction checked> <label for=mouse-interaction>Enable Mouse Interaction</label><br>
+                    <label for=mouse-sensitivity>Mouse Sensitivity: <span id=sensitivity-value-display>100%</span></label><br>
+                    <input type=range id=mouse-sensitivity min=50 max=200 value=100 style="width: 150px;">
                 </div>
             </div>
             <div id=end style=display:none>
