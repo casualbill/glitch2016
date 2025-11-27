@@ -1,6 +1,6 @@
 /// <reference path="couch.d.ts" />
 
-abstract class Body {
+export abstract class Body {
     vertices: Point[]
     positions: Vec2[]
     constraints: Constraint[]

@@ -1,6 +1,7 @@
 /// <reference path="couch.d.ts" />
+import { Body } from './Body';
 
-let FILL_COLOR: { [n: number]: string } = {}
+export let FILL_COLOR: { [n: number]: string } = {}
 ~[
     'eee4da', 'ede0c8', 'f2b179', 'f59563',
     'f67c5f', 'f65e3b', 'edcf72', 'edcc61',
@@ -13,7 +14,7 @@ function numberOfPoints(r: number) {
     return Math.min((0 | 0.04 * Math.PI * r) << 1, 16)
 }
 
-class Piece extends Body {
+export class Piece extends Body {
     n: number
     r: number
     font: string

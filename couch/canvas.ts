@@ -4,7 +4,7 @@ const cwidth = 960
 const cheight = 540
 const aspect = 16 / 9
 
-let cscale = 1
+export let cscale = 1
 
 const container = <HTMLElement>document.getElementById('container')
 const backcanvas = <HTMLCanvasElement>document.getElementById('backcanvas')

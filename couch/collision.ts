@@ -1,6 +1,7 @@
 /// <reference path="couch.d.ts" />
+import { Vec2 } from './Vec2';
 
-const [sat, resolve] = (function () {
+export const [sat, resolve] = (function () {
     let satDistance: number
     const satAxis = new Vec2
     let satBoundary: Constraint

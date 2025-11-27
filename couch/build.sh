@@ -1,11 +1,11 @@
 #!/bin/bash
 
-tsc --strictNullChecks --target ES5 *.ts
+tsc --strictNullChecks --target ES5 --module ES6 *.ts
 
 uglifyjs --enclose --compress --mangle --lint --output build/couch.js -- \
     AAudio.js Body.js Constraint.js Cushion.js Piece.js Point.js StaticPoint.js \
     Vec2.js background.js canvas.js collision.js debounce.js game.js main.js \
-    music/sonant.js music/song.js pointer.js polyfill.js run.js
+    music/sonant.js music/song.js pointer.js polyfill.js run.js weather.js
 
 cleancss --output build/couch.css -- couch.css
 
