@@ -3,6 +3,8 @@
         "noImplicitAny": true,
         "noImplicitThis": true,
         "strictNullChecks": true,
-        "target": "ES5"
+        "target": "ES5",
+        "module": "amd",
+        "ignoreDeprecations": "6.0"
     }
 }

@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import { dropObjectManager } from './DropObject'
 
 let music: HTMLAudioElement | null = null
 
@@ -58,6 +59,22 @@ function initMainMenu() {
         Piece.prototype.paint = qualityToggle.checked ? _ppaint : _ppaintLow
         paintBackground()
     })
+
+    // Drop objects settings
+    const dropObjectsToggle = <HTMLInputElement>document.getElementById('d')
+    const dropFrequencySlider = <HTMLInputElement>document.getElementById('f')
+
+    dropObjectsToggle.addEventListener('change', event => {
+        dropObjectManager.setDropEnabled(dropObjectsToggle.checked)
+    })
+
+    dropFrequencySlider.addEventListener('input', event => {
+        dropObjectManager.setDropFrequency(parseInt(dropFrequencySlider.value))
+    })
+
+    // 初始化掉落物体系统设置
+    dropObjectManager.setDropEnabled(dropObjectsToggle.checked)
+    dropObjectManager.setDropFrequency(parseInt(dropFrequencySlider.value))
 
     container.removeChild(loadingScreen)
     if (music) music.play()

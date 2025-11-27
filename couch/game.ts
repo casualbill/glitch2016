@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import { dropObjectManager } from './DropObject'
 
 const loadingScreen = <HTMLElement>document.getElementById('load')
 const startScreen = <HTMLElement>document.getElementById('home')
@@ -53,6 +54,9 @@ function reset() {
 
     draggingPoint = null
     pointer.dragging = false
+
+    // 清除所有掉落物体
+    dropObjectManager.clear()
 
     init()
 }

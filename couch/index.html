@@ -27,7 +27,9 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label><br>
+                    <input type=checkbox class=opt id=d checked><label for=d> Drop Objects</label><br>
+                    <label for=f>Drop Frequency:</label><input type=range id=f min=1 max=100 value=5>%
                 </div>
             </div>
             <div id=end style=display:none>
@@ -41,26 +43,20 @@
             </div>
         </div>
 
+        <script src=https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js></script>
         <script src=build/sound.js></script>
 
-        <script src=AAudio.js></script>
-        <script src=Body.js></script>
-        <script src=Constraint.js></script>
-        <script src=Cushion.js></script>
-        <script src=Piece.js></script>
-        <script src=Point.js></script>
-        <script src=StaticPoint.js></script>
-        <script src=Vec2.js></script>
-        <script src=background.js></script>
-        <script src=canvas.js></script>
-        <script src=collision.js></script>
-        <script src=debounce.js></script>
-        <script src=game.js></script>
-        <script src=main.js></script>
-        <script src=music/sonant.js></script>
-        <script src=music/song.js></script>
-        <script src=pointer.js></script>
-        <script src=polyfill.js></script>
-        <script src=run.js></script>
+        <script>
+            require.config({
+                baseUrl: '.',
+                paths: {
+                    'sonant': 'music/sonant',
+                    'song': 'music/song'
+                }
+            });
+            require(['run'], function(run) {
+                // 游戏会自动初始化
+            });
+        </script>
     </body>
 </html>

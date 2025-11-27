@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import { dropObjectManager } from './DropObject'
 
 const kGravity = 0.6
 const kAttractiveForce = 0.1
@@ -27,11 +28,45 @@ function mainloop() {
         p.integrate()
     }
 
+    // 更新掉落物体
+    dropObjectManager.update()
+
     let addPieces = false
 
     for (let i = 3 /*numberOfCushions*/; i < bodies.length; ++i) {
         const b = bodies[i] as Piece
         //if (!(b instanceof Piece)) continue
+
+        // 更新燃烧状态
+        if (b.burning) {
+            b.burnTime--
+            if (b.burnTime <= 0) {
+                // 燃烧结束，爆炸
+                explodePiece(b)
+                bodies.splice(i, 1)
+                --count[b.n]
+                aa.play('explosion')
+                addPieces = true
+                --i
+                continue
+            }
+        }
+
+        // 更新护盾状态
+        if (b.shielded) {
+            b.shieldTime--
+            if (b.shieldTime <= 0) {
+                b.shielded = false
+            }
+        }
+
+        // 更新冻结状态
+        if (b.frozen) {
+            b.freezeTime--
+            if (b.freezeTime <= 0) {
+                b.frozen = false
+            }
+        }
 
         if (b.center.y >= cheight + b.r) {
             constraints = constraints.filter(c => c.parent != b)
@@ -119,6 +154,53 @@ function mainloop() {
     if (addPieces) {
         addPiecesRateLimit()
     }
+}
+
+// 爆炸效果函数
+function explodePiece(piece: Piece) {
+    const explosionRadius = 150
+    const explosionForce = 0.5
+    
+    // 清除爆炸范围内的所有数字球
+    for (let i = bodies.length - 1; i >= 0; i--) {
+        const body = bodies[i]
+        if (body instanceof Piece && body !== piece) {
+            const distance = piece.center.distance(body.center)
+            if (distance < explosionRadius) {
+                // 移除数字球
+                constraints = constraints.filter(c => c.parent != body)
+                vertices = vertices.filter(p => p.parent != body)
+                bodies.splice(i, 1)
+                
+                // 减少计数
+                --count[body.n]
+            }
+        }
+    }
+    
+    // 对附近的数字球施加爆炸力
+    for (let body of bodies) {
+        if (body instanceof Piece && body !== piece) {
+            const distance = piece.center.distance(body.center)
+            if (distance < explosionRadius * 2 && distance > 0) {
+                // 计算爆炸方向和力度
+                const force = explosionForce * (1 - distance / (explosionRadius * 2))
+                const dx = body.center.x - piece.center.x
+                const dy = body.center.y - piece.center.y
+                const length = Math.sqrt(dx * dx + dy * dy)
+                
+                // 应用爆炸力
+                for (let vertex of body.vertices) {
+                    vertex.force.x += (dx / length) * force
+                    vertex.force.y += (dy / length) * force
+                }
+            }
+        }
+    }
+    
+    // 移除爆炸的数字球
+    constraints = constraints.filter(c => c.parent != piece)
+    vertices = vertices.filter(p => p.parent != piece)
 
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag
@@ -146,6 +228,9 @@ function mainloop() {
     for (let b of bodies) {
         b.paint(context)
     }
+
+    // 绘制掉落物体
+    dropObjectManager.paint(context)
 
     if (draggingPoint) {
         context.beginPath()
