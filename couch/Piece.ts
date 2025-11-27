@@ -17,6 +17,13 @@ class Piece extends Body {
     n: number
     r: number
     font: string
+    frozen: boolean = false
+    freezeTime: number = 0
+    burning: boolean = false
+    burnTime: number = 0
+    shielded: boolean = false
+    shieldTime: number = 0
+    originalColor: string | null = null
 
     constructor(x: number, y: number = -40, n: number = 2, append: boolean = true) {
         super(1 + 0.2 * Math.log10(n))
@@ -61,8 +68,38 @@ class Piece extends Body {
             context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
         }
 
-        context.fillStyle = FILL_COLOR[this.n]
+        // 根据状态设置颜色
+        let fillColor = FILL_COLOR[this.n]
+        
+        if (this.burning) {
+            // 燃烧效果：闪烁的红色
+            const flicker = Math.sin(Date.now() * 0.01) * 0.3 + 0.7
+            fillColor = `rgba(255, ${Math.floor(100 * flicker)}, ${Math.floor(50 * flicker)}, 1)`
+        } else if (this.shielded) {
+            // 护盾效果：闪烁的紫色
+            const flicker = Math.sin(Date.now() * 0.008) * 0.4 + 0.6
+            fillColor = `rgba(156, 39, 176, ${flicker})`
+        } else if (this.frozen) {
+            // 冻结效果：蓝色
+            fillColor = '#4FC3F7'
+        }
+        
+        context.fillStyle = fillColor
         context.fill()
+        
+        // 绘制护盾边框
+        if (this.shielded) {
+            context.strokeStyle = '#BA68C8'
+            context.lineWidth = 4
+            context.stroke()
+        }
+        
+        // 绘制燃烧效果
+        if (this.burning) {
+            context.strokeStyle = '#FFA726'
+            context.lineWidth = 3
+            context.stroke()
+        }
 
         context.save()
 
@@ -88,8 +125,26 @@ class Piece extends Body {
             context.lineTo(p1.x, p1.y)
         }
 
-        context.fillStyle = FILL_COLOR[this.n]
+        // 根据状态设置颜色
+        let fillColor = FILL_COLOR[this.n]
+        
+        if (this.burning) {
+            fillColor = '#FF6F00'
+        } else if (this.shielded) {
+            fillColor = '#9C27B0'
+        } else if (this.frozen) {
+            fillColor = '#4FC3F7'
+        }
+        
+        context.fillStyle = fillColor
         context.fill()
+        
+        // 绘制护盾边框
+        if (this.shielded) {
+            context.strokeStyle = '#BA68C8'
+            context.lineWidth = 3
+            context.stroke()
+        }
 
         context.save()
 
