@@ -15,4 +15,5 @@
 /// <reference path="music/sonant.d.ts" />
 /// <reference path="pointer.ts" />
 /// <reference path="polyfill.d.ts" />
+/// <reference path="Animal.ts" />
 /// <reference path="run.ts" />
