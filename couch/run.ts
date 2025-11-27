@@ -59,6 +59,46 @@ function initMainMenu() {
         paintBackground()
     })
 
+    // Weather settings
+    const weatherToggle = <HTMLInputElement>document.getElementById('w')
+    const weatherSelect = <HTMLSelectElement>document.getElementById('weatherSelect')
+
+    // Load saved weather settings
+    loadWeatherSettings()
+
+    // Update UI with saved settings
+    weatherToggle.checked = weatherEnabled
+    weatherSelect.value = currentWeather
+
+    weatherToggle.addEventListener('change', event => {
+        weatherEnabled = weatherToggle.checked
+        if (weatherEnabled) {
+            applyWeatherParams()
+        } else {
+            // Reset to default sunny weather when disabled
+            backcanvas.style.background = weatherTypes['sunny'].backgroundColor
+            backcontext.shadowBlur = weatherTypes['sunny'].shadowBlur
+            particles = []
+        }
+        saveWeatherSettings()
+    })
+
+    weatherSelect.addEventListener('change', event => {
+        switchWeather(weatherSelect.value)
+        saveWeatherSettings()
+    })
+
+    // Add keyboard shortcut for cycling weather (F2)
+    document.addEventListener('keydown', event => {
+        if (event.key === 'F2') {
+            event.preventDefault()
+            cycleWeather()
+            // Update UI
+            weatherSelect.value = currentWeather
+            saveWeatherSettings()
+        }
+    })
+
     container.removeChild(loadingScreen)
     if (music) music.play()
 }

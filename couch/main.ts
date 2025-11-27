@@ -1,5 +1,90 @@
 /// <reference path="couch.d.ts" />
 
+// Weather system interfaces
+interface WeatherParams {
+    name: string;
+    frictionMultiplier: number;
+    frictionGroundMultiplier: number;
+    elasticityMultiplier: number;
+    lightIntensity: number;
+    shadowBlur: number;
+    backgroundColor: string;
+    soundName: string;
+}
+
+interface Particle {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    size: number;
+    opacity: number;
+}
+
+// Weather system implementation
+const weatherTypes: { [key: string]: WeatherParams } = {
+    sunny: {
+        name: "Sunny",
+        frictionMultiplier: 1.0,
+        frictionGroundMultiplier: 1.0,
+        elasticityMultiplier: 1.0,
+        lightIntensity: 1.0,
+        shadowBlur: 25,
+        backgroundColor: "#455A64",
+        soundName: "sunny"
+    },
+    rainy: {
+        name: "Rainy",
+        frictionMultiplier: 0.7,
+        frictionGroundMultiplier: 0.7,
+        elasticityMultiplier: 0.85,
+        lightIntensity: 0.7,
+        shadowBlur: 15,
+        backgroundColor: "#37474F",
+        soundName: "rainy"
+    },
+    snowy: {
+        name: "Snowy",
+        frictionMultiplier: 0.5,
+        frictionGroundMultiplier: 0.5,
+        elasticityMultiplier: 0.75,
+        lightIntensity: 0.8,
+        shadowBlur: 30,
+        backgroundColor: "#546E7A",
+        soundName: "snowy"
+    },
+    foggy: {
+        name: "Foggy",
+        frictionMultiplier: 1.2,
+        frictionGroundMultiplier: 1.2,
+        elasticityMultiplier: 1.1,
+        lightIntensity: 0.6,
+        shadowBlur: 50,
+        backgroundColor: "#607D8B",
+        soundName: "foggy"
+    },
+    cloudy: {
+        name: "Cloudy",
+        frictionMultiplier: 1.0,
+        frictionGroundMultiplier: 1.0,
+        elasticityMultiplier: 1.0,
+        lightIntensity: 0.9,
+        shadowBlur: 20,
+        backgroundColor: "#4F5B62",
+        soundName: "cloudy"
+    }
+};
+
+let currentWeather: string = "sunny";
+let weatherEnabled: boolean = true;
+let transitionProgress: number = 0;
+let transitionDuration: number = 0.5; // seconds
+let transitioning: boolean = false;
+let nextWeather: string | null = null;
+
+let particles: Particle[] = [];
+const maxParticles = 100;
+
 const kGravity = 0.6
 const kAttractiveForce = 0.1
 const kNumIterations = 40
@@ -21,11 +106,48 @@ const count: { [n: number]: number } = {}
 //const numberOfCushions = 3
 
 function mainloop() {
-    context.clearRect(0, 0, cwidth, cheight)
+    // Update weather transition
+    if (transitioning && nextWeather) {
+        transitionProgress += 1 / 60; // Assuming 60 FPS
+        if (transitionProgress >= transitionDuration) {
+            transitioning = false;
+            currentWeather = nextWeather;
+            nextWeather = null;
+            transitionProgress = 0;
+            // Apply new weather parameters
+            applyWeatherParams();
+        }
+    }
+
+    // Clear canvas with current weather background
+    const weatherParams = weatherTypes[currentWeather];
+    context.fillStyle = weatherParams.backgroundColor;
+    context.fillRect(0, 0, cwidth, cheight);
+
+    // Update and render weather particles
+    if (weatherEnabled) {
+        updateParticles();
+        renderParticles();
+    }
+
+    // Set global light intensity based on weather
+    if (weatherEnabled) {
+        context.globalAlpha = weatherParams.lightIntensity;
+    } else {
+        context.globalAlpha = 1.0;
+    }
 
     for (let p of vertices) {
         p.integrate()
     }
+
+    // Apply weather effects to physics
+    if (weatherEnabled) {
+        applyWeatherPhysics();
+    }
+
+    // Reset global alpha
+    context.globalAlpha = 1.0;
 
     let addPieces = false
 
@@ -156,6 +278,161 @@ function mainloop() {
     }
 
     requestAnimationFrame(mainloop)
+}
+
+// Weather system functions
+function applyWeatherParams() {
+    const weatherParams = weatherTypes[currentWeather];
+    
+    // Update background color
+    backcanvas.style.background = weatherParams.backgroundColor;
+    
+    // Update shadow settings
+    backcontext.shadowBlur = weatherParams.shadowBlur;
+    
+    // Clear particles and create new ones for current weather
+    particles = [];
+    if (currentWeather === 'rainy' || currentWeather === 'snowy') {
+        for (let i = 0; i < maxParticles; i++) {
+            createParticle();
+        }
+    }
+}
+
+function applyWeatherPhysics() {
+    const weatherParams = weatherTypes[currentWeather];
+    
+    // Apply friction multipliers
+    const currentFriction = kFriction * weatherParams.frictionMultiplier;
+    const currentFrictionGround = kFrictionGround * weatherParams.frictionGroundMultiplier;
+    
+    // Update all points with new physics parameters
+    for (let p of vertices) {
+        // Calculate current velocity
+        const vx = p.position.x - p.oldPosition.x;
+        const vy = p.position.y - p.oldPosition.y;
+        
+        // Apply friction
+        let newVx = vx * currentFriction;
+        let newVy = vy * currentFriction;
+        
+        // Apply ground friction if on ground
+        if (p.position.y >= cheight - 1) {
+            newVx *= currentFrictionGround;
+        }
+        
+        // Update old position to apply new velocity
+        p.oldPosition.x = p.position.x - newVx;
+        p.oldPosition.y = p.position.y - newVy;
+    }
+}
+
+function createParticle() {
+    const particle: Particle = {
+        x: Math.random() * cwidth,
+        y: Math.random() * cheight,
+        vx: 0,
+        vy: 0,
+        size: Math.random() * 3 + 1,
+        opacity: Math.random() * 0.5 + 0.5
+    };
+    
+    if (currentWeather === 'rainy') {
+        particle.vy = Math.random() * 5 + 3;
+        particle.vx = Math.random() * 2 - 1;
+        particle.size = Math.random() * 2 + 0.5;
+    } else if (currentWeather === 'snowy') {
+        particle.vy = Math.random() * 2 + 1;
+        particle.vx = Math.random() * 3 - 1.5;
+        particle.size = Math.random() * 3 + 1;
+    }
+    
+    particles.push(particle);
+}
+
+function updateParticles() {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        
+        // Update position
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        
+        // Add gravity for rain
+        if (currentWeather === 'rainy') {
+            particle.vy += 0.1;
+        }
+        
+        // Remove particles that are out of bounds
+        if (particle.y > cheight || particle.x < 0 || particle.x > cwidth) {
+            particles.splice(i, 1);
+            // Create new particle to replace it
+            if (particles.length < maxParticles) {
+                createParticle();
+            }
+        }
+    }
+}
+
+function renderParticles() {
+    context.save();
+    
+    if (currentWeather === 'rainy') {
+        context.fillStyle = 'rgba(174, 194, 224, 0.8)';
+        for (let particle of particles) {
+            context.fillRect(particle.x, particle.y, particle.size, particle.size * 3);
+        }
+    } else if (currentWeather === 'snowy') {
+        context.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        for (let particle of particles) {
+            context.beginPath();
+            context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            context.fill();
+        }
+    } else if (currentWeather === 'foggy') {
+        // Add fog effect
+        context.fillStyle = 'rgba(100, 120, 140, 0.3)';
+        context.fillRect(0, 0, cwidth, cheight);
+    }
+    
+    context.restore();
+}
+
+function switchWeather(weather: string) {
+    if (weatherEnabled && weather !== currentWeather) {
+        nextWeather = weather;
+        transitioning = true;
+        transitionProgress = 0;
+    }
+}
+
+function cycleWeather() {
+    const weatherKeys = Object.keys(weatherTypes);
+    const currentIndex = weatherKeys.indexOf(currentWeather);
+    const nextIndex = (currentIndex + 1) % weatherKeys.length;
+    switchWeather(weatherKeys[nextIndex]);
+}
+
+// Load saved weather settings from localStorage
+function loadWeatherSettings() {
+    const savedWeather = localStorage.getItem('couch2048_weather');
+    const savedWeatherEnabled = localStorage.getItem('couch2048_weatherEnabled');
+    
+    if (savedWeather && weatherTypes[savedWeather]) {
+        currentWeather = savedWeather;
+    }
+    
+    if (savedWeatherEnabled !== null) {
+        weatherEnabled = savedWeatherEnabled === 'true';
+    }
+    
+    applyWeatherParams();
+}
+
+// Save weather settings to localStorage
+function saveWeatherSettings() {
+    localStorage.setItem('couch2048_weather', currentWeather);
+    localStorage.setItem('couch2048_weatherEnabled', weatherEnabled.toString());
 }
 
 function spawnLocation() {

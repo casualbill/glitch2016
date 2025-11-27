@@ -153,7 +153,19 @@ label {
     color: #eeff41;
 }
 
-body.mobile #menu > * {
+#weatherSelect {
+    background: #b0bec5;
+    border: 2px solid #607d8b;
+    border-radius: 4px;
+    color: #263238;
+    font: 300 32px/48px 'Segoe UI', 'Helvetica Neue', sans-serif;
+    margin: 0 10px;
+    outline: 0;
+    padding: 8px 16px;
+    width: 300px;
+}
+
+body.mobile #menu > *:not(#weatherSelect) {
     display: none;
 }
 
@@ -163,4 +175,9 @@ body.mobile #menu > * {
 
 #q + label {
     display: inline !important;
+}
+
+body.mobile #weatherSelect {
+    display: block !important;
+    margin: 10px auto;
 }
