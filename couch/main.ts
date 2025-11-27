@@ -1,10 +1,11 @@
 /// <reference path="couch.d.ts" />
+import { weatherSystem } from './weather';
 
 const kGravity = 0.6
 const kAttractiveForce = 0.1
 const kNumIterations = 40
-const kFriction = 0.9
-const kFrictionGround = 0.6
+let kFriction = 0.9
+let kFrictionGround = 0.6
 const kForceDrag = 0.24
 
 let bodies = [] as Body[]
@@ -22,6 +23,14 @@ const count: { [n: number]: number } = {}
 
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
+
+    // 更新天气效果
+    weatherSystem.update()
+    
+    // 更新物理参数
+    const physicsParams = weatherSystem.updatePhysicsParams(kFriction, kFrictionGround)
+    kFriction = physicsParams.friction
+    kFrictionGround = physicsParams.frictionGround
 
     for (let p of vertices) {
         p.integrate()
@@ -154,6 +163,9 @@ function mainloop() {
         context.strokeStyle = '#FFD600'
         context.stroke()
     }
+
+    // 渲染天气效果
+    weatherSystem.render(context)
 
     requestAnimationFrame(mainloop)
 }

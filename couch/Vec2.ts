@@ -5,7 +5,7 @@ interface IVec2 {
     y: number
 }
 
-class Vec2 implements IVec2 {
+export class Vec2 implements IVec2 {
     x: number
     y: number
 

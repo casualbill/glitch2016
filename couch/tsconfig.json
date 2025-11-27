@@ -1,8 +1,1 @@
-{
-    "compilerOptions": {
-        "noImplicitAny": true,
-        "noImplicitThis": true,
-        "strictNullChecks": true,
-        "target": "ES5"
-    }
-}
+{    "compilerOptions": {        "noImplicitAny": true,        "noImplicitThis": true,        "strictNullChecks": true,        "target": "ES5",        "module": "ES6"    }}

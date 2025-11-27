@@ -1,6 +1,6 @@
 /// <reference path="couch.d.ts" />
 
-class Point {
+export class Point {
     parent: Body
     position: Vec2
     oldPosition: Vec2

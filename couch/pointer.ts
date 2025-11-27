@@ -1,4 +1,5 @@
 /// <reference path="couch.d.ts" />
+import { cscale } from './canvas';
 
 interface IPointer extends IVec2 {
     dragging: boolean

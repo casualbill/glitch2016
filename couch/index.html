@@ -27,7 +27,15 @@
                 <div id=menu>
                     <input type=checkbox class=opt id=m checked><label for=m> Music</label><br>
                     <input type=checkbox class=opt id=s checked><label for=s> Sound FX</label><br>
-                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label>
+                    <input type=checkbox class=opt id=q checked><label for=q> High Quality</label><br>
+                    <input type=checkbox class=opt id=w checked><label for=w> Weather Effects</label><br>
+                    <select id=weatherSelect>
+                        <option value="sunny">Sunny</option>
+                        <option value="rainy">Rainy</option>
+                        <option value="snowy">Snowy</option>
+                        <option value="foggy">Foggy</option>
+                        <option value="cloudy">Cloudy</option>
+                    </select>
                 </div>
             </div>
             <div id=end style=display:none>
@@ -43,24 +51,25 @@
 
         <script src=build/sound.js></script>
 
-        <script src=AAudio.js></script>
-        <script src=Body.js></script>
-        <script src=Constraint.js></script>
-        <script src=Cushion.js></script>
-        <script src=Piece.js></script>
-        <script src=Point.js></script>
-        <script src=StaticPoint.js></script>
-        <script src=Vec2.js></script>
-        <script src=background.js></script>
-        <script src=canvas.js></script>
-        <script src=collision.js></script>
-        <script src=debounce.js></script>
-        <script src=game.js></script>
-        <script src=main.js></script>
-        <script src=music/sonant.js></script>
-        <script src=music/song.js></script>
-        <script src=pointer.js></script>
-        <script src=polyfill.js></script>
-        <script src=run.js></script>
+        <script type=module src=AAudio.js></script>
+        <script type=module src=Body.js></script>
+        <script type=module src=Constraint.js></script>
+        <script type=module src=Cushion.js></script>
+        <script type=module src=Piece.js></script>
+        <script type=module src=Point.js></script>
+        <script type=module src=StaticPoint.js></script>
+        <script type=module src=Vec2.js></script>
+        <script type=module src=background.js></script>
+        <script type=module src=canvas.js></script>
+        <script type=module src=collision.js></script>
+        <script type=module src=debounce.js></script>
+        <script type=module src=game.js></script>
+        <script type=module src=main.js></script>
+        <script type=module src=music/sonant.js></script>
+        <script type=module src=music/song.js></script>
+        <script type=module src=pointer.js></script>
+        <script type=module src=polyfill.js></script>
+        <script type=module src=run.js></script>
+        <script type=module src=weather.js></script>
     </body>
 </html>

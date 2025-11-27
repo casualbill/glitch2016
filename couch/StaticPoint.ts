@@ -1,6 +1,7 @@
 /// <reference path="couch.d.ts" />
+import { Point } from './Point';
 
-class StaticPoint extends Point {
+export class StaticPoint extends Point {
     x: number
     y: number
 
