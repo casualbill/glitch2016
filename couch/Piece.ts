@@ -61,8 +61,32 @@ class Piece extends Body {
             context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
         }
 
-        context.fillStyle = FILL_COLOR[this.n]
-        context.fill()
+        // 处理悬停效果
+        if (mouseInteractionEnabled && this === hoveredPiece) {
+            // 高亮显示
+            context.fillStyle = 'rgba(255, 255, 0, 0.3)'
+            context.fill()
+            
+            // 轻微放大
+            context.save()
+            context.translate(this.center.x, this.center.y)
+            context.scale(1.05, 1.05)
+            context.translate(-this.center.x, -this.center.y)
+            
+            context.beginPath()
+            context.moveTo(0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
+            for (let i = 1; i <= this.positions.length; ++i) {
+                p0 = this.positions[i % this.positions.length]
+                p1 = this.positions[(i + 1) % this.positions.length]
+                context.quadraticCurveTo(p0.x, p0.y, 0.5 * (p0.x + p1.x), 0.5 * (p0.y + p1.y))
+            }
+            context.fillStyle = FILL_COLOR[this.n]
+            context.fill()
+            context.restore()
+        } else {
+            context.fillStyle = FILL_COLOR[this.n]
+            context.fill()
+        }
 
         context.save()
 
