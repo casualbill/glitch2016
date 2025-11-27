@@ -23,7 +23,12 @@ const count: { [n: number]: number } = {}
 function mainloop() {
     context.clearRect(0, 0, cwidth, cheight)
 
+    // 更新动物
+    AnimalManager.update(16); // 假设60fps
+
     for (let p of vertices) {
+        // 跳过动物的顶点，因为动物自己处理积分
+        if (p.parent instanceof Animal) continue;
         p.integrate()
     }
 
@@ -119,6 +124,9 @@ function mainloop() {
     if (addPieces) {
         addPiecesRateLimit()
     }
+
+    // 通知动物管理器有移动发生
+    AnimalManager.onMove();
 
     if (draggingPoint) {
         draggingPoint.position.x += (pointer.x - draggingPoint.position.x) * kForceDrag

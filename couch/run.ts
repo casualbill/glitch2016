@@ -27,6 +27,18 @@ function initMainMenu() {
     const musicToggle = <HTMLInputElement>document.getElementById('m')
     const soundToggle = <HTMLInputElement>document.getElementById('s')
     const qualityToggle = <HTMLInputElement>document.getElementById('q')
+    const animalToggle = <HTMLInputElement>document.createElement('input')
+    animalToggle.type = 'checkbox'
+    animalToggle.id = 'a'
+    animalToggle.checked = true
+    animalToggle.className = 'opt'
+    const animalLabel = <HTMLLabelElement>document.createElement('label')
+    animalLabel.htmlFor = 'a'
+    animalLabel.textContent = ' Animal Interference'
+    const menu = <HTMLElement>document.getElementById('menu')
+    menu.appendChild(document.createElement('br'))
+    menu.appendChild(animalToggle)
+    menu.appendChild(animalLabel)
 
     musicToggle.addEventListener('change', event => {
         if (!music) return
@@ -57,6 +69,11 @@ function initMainMenu() {
         Cushion.prototype.paint = qualityToggle.checked ? _cpaint : _cpaintLow
         Piece.prototype.paint = qualityToggle.checked ? _ppaint : _ppaintLow
         paintBackground()
+    })
+
+    // 动物干扰开关
+    animalToggle.addEventListener('change', event => {
+        AnimalManager.toggleEnabled(animalToggle.checked)
     })
 
     container.removeChild(loadingScreen)

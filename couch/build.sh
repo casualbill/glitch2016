@@ -4,7 +4,7 @@ tsc --strictNullChecks --target ES5 *.ts
 
 uglifyjs --enclose --compress --mangle --lint --output build/couch.js -- \
     AAudio.js Body.js Constraint.js Cushion.js Piece.js Point.js StaticPoint.js \
-    Vec2.js background.js canvas.js collision.js debounce.js game.js main.js \
+    Vec2.js background.js canvas.js collision.js debounce.js game.js main.js Animal.js \
     music/sonant.js music/song.js pointer.js polyfill.js run.js
 
 cleancss --output build/couch.css -- couch.css
